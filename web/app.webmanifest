@@ -1,0 +1,13 @@
+{
+  "name":"TimerPlus",
+  "short_name":"TimerPlus",
+  "display":"standalone",
+  "start_url":"./",
+  "scope":"./",
+  "theme_color":"#191919",
+  "background_color":"#191919",
+  "icons":[
+    {"src":"icon.png","sizes":"192x192","type":"image/png"},
+    {"src":"large.png","sizes":"512x512","type":"image/png"}
+  ]
+}

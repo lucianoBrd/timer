@@ -1,0 +1,1613 @@
+{
+  "sounds": [
+    "airHorn",
+    "beep",
+    "bellGong",
+    "boxingBell",
+    "boxingGong",
+    "censor",
+    "chineseGong",
+    "countdownBeep",
+    "countdownPip",
+    "electromechanicalBuzzer",
+    "electronicBuzzer",
+    "gymWhistle",
+    "hockeyBuzzer",
+    "meditationBell",
+    "refereeWhistle",
+    "refereeWhistleLong",
+    "singleBeepLong",
+    "sportsHorn",
+    "sportsWhistle",
+    "tickTock"
+  ],
+  "workouts": [
+    {
+      "id": "essentials.tabata",
+      "mode": "custom",
+      "color": "blue",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "censor",
+      "group": "Essentiels",
+      "title": "Tabata",
+      "blocks": [
+        {
+          "repeat": 8,
+          "steps": [
+            {
+              "seconds": 20,
+              "role": "work",
+              "sound": "censor",
+              "name": "Effort"
+            },
+            {
+              "seconds": 10,
+              "role": "rest",
+              "sound": "beep",
+              "name": "Repos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essentials.interval",
+      "mode": "custom",
+      "color": "green",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 3,
+      "restBetweenCycles": 120,
+      "soundScheme": "censor",
+      "group": "Essentiels",
+      "title": "Intervalles",
+      "blocks": [
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "seconds": 40,
+              "role": "work",
+              "sound": "censor",
+              "name": "Effort"
+            },
+            {
+              "seconds": 20,
+              "role": "rest",
+              "sound": "beep",
+              "name": "Repos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hiit-cardio.hiit-beginner",
+      "mode": "custom",
+      "color": "yellow",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 2,
+      "restBetweenCycles": 120,
+      "soundScheme": "sportsWhistle",
+      "group": "HIIT & cardio",
+      "title": "HIIT débutant",
+      "blocks": [
+        {
+          "repeat": 8,
+          "steps": [
+            {
+              "seconds": 30,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Effort"
+            },
+            {
+              "seconds": 30,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hiit-cardio.hiit-advanced",
+      "mode": "custom",
+      "color": "red",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 2,
+      "restBetweenCycles": 120,
+      "soundScheme": "sportsWhistle",
+      "group": "HIIT & cardio",
+      "title": "HIIT avancé",
+      "blocks": [
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Effort"
+            },
+            {
+              "seconds": 15,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hiit-cardio.full-body",
+      "mode": "custom",
+      "color": "green",
+      "prepare": 0,
+      "cooldown": 0,
+      "cycles": 3,
+      "restBetweenCycles": 120,
+      "soundScheme": "sportsWhistle",
+      "group": "HIIT & cardio",
+      "title": "Corps entier",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 30,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Jumping jacks"
+            },
+            {
+              "seconds": 20,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Pompes"
+            },
+            {
+              "seconds": 20,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 30,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Squats au poids du corps"
+            },
+            {
+              "seconds": 20,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Mountain climbers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hiit-cardio.cardio-core",
+      "mode": "custom",
+      "color": "blue",
+      "prepare": 0,
+      "cooldown": 0,
+      "cycles": 3,
+      "restBetweenCycles": 60,
+      "soundScheme": "sportsWhistle",
+      "group": "HIIT & cardio",
+      "title": "Cardio & abdos",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 30,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Montées de genoux"
+            },
+            {
+              "seconds": 20,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 40,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Abdos bicyclette"
+            },
+            {
+              "seconds": 20,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 50,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Burpees"
+            },
+            {
+              "seconds": 20,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Planche"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength.quick-rest",
+      "mode": "custom",
+      "color": "orange",
+      "prepare": 0,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "refereeWhistleLong",
+      "group": "Musculation",
+      "title": "Repos court",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "refereeWhistleLong",
+              "name": "Repos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength.standard-rest",
+      "mode": "custom",
+      "color": "magenta",
+      "prepare": 0,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "refereeWhistleLong",
+      "group": "Musculation",
+      "title": "Repos standard",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 90,
+              "role": "rest",
+              "sound": "refereeWhistleLong",
+              "name": "Repos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength.heavy-rest",
+      "mode": "custom",
+      "color": "yellow",
+      "prepare": 0,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "refereeWhistleLong",
+      "group": "Musculation",
+      "title": "Repos long",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "rest",
+              "sound": "refereeWhistleLong",
+              "name": "Repos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength.upper-body",
+      "mode": "custom",
+      "color": "red",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 3,
+      "restBetweenCycles": 60,
+      "soundScheme": "sportsWhistle",
+      "group": "Musculation",
+      "title": "Haut du corps",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Pompes"
+            },
+            {
+              "seconds": 30,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Tirage haltères"
+            },
+            {
+              "seconds": 30,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Développé épaules"
+            },
+            {
+              "seconds": 30,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Planche"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength.lower-body",
+      "mode": "custom",
+      "color": "green",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 3,
+      "restBetweenCycles": 60,
+      "soundScheme": "sportsWhistle",
+      "group": "Musculation",
+      "title": "Bas du corps",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Squats"
+            },
+            {
+              "seconds": 30,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Fentes en marchant"
+            },
+            {
+              "seconds": 30,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Pont fessier"
+            },
+            {
+              "seconds": 30,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "sportsWhistle",
+              "name": "Chaise"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-workouts.home-circuit",
+      "mode": "custom",
+      "color": "blue",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 3,
+      "restBetweenCycles": 60,
+      "soundScheme": "censor",
+      "group": "À la maison",
+      "title": "Circuit maison",
+      "blocks": [
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "seconds": 40,
+              "role": "work",
+              "sound": "censor",
+              "name": "Effort"
+            },
+            {
+              "seconds": 20,
+              "role": "rest",
+              "sound": "refereeWhistleLong",
+              "name": "Repos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-workouts.no-equipment",
+      "mode": "custom",
+      "color": "orange",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 3,
+      "restBetweenCycles": 60,
+      "soundScheme": "censor",
+      "group": "À la maison",
+      "title": "Sans matériel",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 40,
+              "role": "work",
+              "sound": "censor",
+              "name": "Air squats"
+            },
+            {
+              "seconds": 20,
+              "role": "rest",
+              "sound": "refereeWhistleLong",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 40,
+              "role": "work",
+              "sound": "censor",
+              "name": "Pompes"
+            },
+            {
+              "seconds": 20,
+              "role": "rest",
+              "sound": "refereeWhistleLong",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 40,
+              "role": "work",
+              "sound": "censor",
+              "name": "Fentes arrière"
+            },
+            {
+              "seconds": 20,
+              "role": "rest",
+              "sound": "refereeWhistleLong",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 40,
+              "role": "work",
+              "sound": "censor",
+              "name": "Planche"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-workouts.morning-routine",
+      "mode": "custom",
+      "color": "magenta",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 2,
+      "restBetweenCycles": 60,
+      "soundScheme": "singleBeepLong",
+      "group": "À la maison",
+      "title": "Routine du matin",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 30,
+              "role": "work",
+              "sound": "singleBeepLong",
+              "name": "Jumping jacks"
+            },
+            {
+              "seconds": 15,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 30,
+              "role": "work",
+              "sound": "singleBeepLong",
+              "name": "Squats"
+            },
+            {
+              "seconds": 15,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 30,
+              "role": "work",
+              "sound": "singleBeepLong",
+              "name": "Pompes"
+            },
+            {
+              "seconds": 15,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 30,
+              "role": "work",
+              "sound": "singleBeepLong",
+              "name": "Étirement debout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crossfit.emom-20",
+      "mode": "custom",
+      "color": "yellow",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 20,
+      "restBetweenCycles": 0,
+      "soundScheme": "electronicBuzzer",
+      "group": "CrossFit",
+      "title": "EMOM 20",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "electronicBuzzer",
+              "name": "Effort"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crossfit.amrap-20",
+      "mode": "custom",
+      "color": "red",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "sportsHorn",
+      "group": "CrossFit",
+      "title": "AMRAP 20",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 1200,
+              "role": "work",
+              "sound": "sportsHorn",
+              "name": "Durée"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crossfit.fight-gone-bad",
+      "mode": "custom",
+      "color": "green",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 3,
+      "restBetweenCycles": 60,
+      "soundScheme": "gymWhistle",
+      "group": "CrossFit",
+      "title": "Fight Gone Bad",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "gymWhistle",
+              "name": "Wall ball"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "gymWhistle",
+              "name": "Soulevé sumo et tirage haut"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "gymWhistle",
+              "name": "Sauts sur box"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "gymWhistle",
+              "name": "Push press"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "gymWhistle",
+              "name": "Rameur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essentials.rounds",
+      "mode": "custom",
+      "color": "orange",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "censor",
+      "group": "Essentiels",
+      "title": "Rounds",
+      "blocks": [
+        {
+          "repeat": 5,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "censor",
+              "name": "Effort"
+            },
+            {
+              "seconds": 30,
+              "role": "rest",
+              "sound": "beep",
+              "name": "Repos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boxing-martial-arts.boxing-rounds",
+      "mode": "custom",
+      "color": "blue",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "boxingGong",
+      "group": "Boxe & arts martiaux",
+      "title": "Boxe anglaise",
+      "blocks": [
+        {
+          "repeat": 12,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "work",
+              "sound": "boxingGong",
+              "name": "Combat"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "boxingBell",
+              "name": "Repos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boxing-martial-arts.mma-rounds",
+      "mode": "custom",
+      "color": "orange",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "boxingGong",
+      "group": "Boxe & arts martiaux",
+      "title": "MMA",
+      "blocks": [
+        {
+          "repeat": 5,
+          "steps": [
+            {
+              "seconds": 300,
+              "role": "work",
+              "sound": "boxingGong",
+              "name": "Combat"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "boxingBell",
+              "name": "Repos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boxing-martial-arts.heavy-bag",
+      "mode": "custom",
+      "color": "magenta",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "boxingGong",
+      "group": "Boxe & arts martiaux",
+      "title": "Sac de frappe",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "work",
+              "sound": "boxingGong",
+              "name": "Direct gauche-droite"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "boxingBell",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "work",
+              "sound": "boxingGong",
+              "name": "Crochets"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "boxingBell",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "work",
+              "sound": "boxingGong",
+              "name": "Uppercuts"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "boxingBell",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "work",
+              "sound": "boxingGong",
+              "name": "Enchaînements puissants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boxing-martial-arts.shadow-boxing",
+      "mode": "custom",
+      "color": "yellow",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "boxingGong",
+      "group": "Boxe & arts martiaux",
+      "title": "Shadow boxing",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "work",
+              "sound": "boxingGong",
+              "name": "Jeu de jambes"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "boxingBell",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "work",
+              "sound": "boxingGong",
+              "name": "Défense"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "boxingBell",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "work",
+              "sound": "boxingGong",
+              "name": "Combinaisons"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "boxingBell",
+              "name": "Repos"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "work",
+              "sound": "boxingGong",
+              "name": "Style libre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essentials.stopwatch",
+      "mode": "stopwatch",
+      "color": "magenta",
+      "prepare": 5,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "censor",
+      "lapTime": 60,
+      "group": "Essentiels",
+      "title": "Chronomètre",
+      "blocks": []
+    },
+    {
+      "id": "endurance.running-intervals",
+      "mode": "custom",
+      "color": "red",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "refereeWhistleLong",
+      "group": "Endurance",
+      "title": "Fractionné",
+      "blocks": [
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "refereeWhistleLong",
+              "name": "Sprint"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Marche"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endurance.5k-training",
+      "mode": "custom",
+      "color": "green",
+      "prepare": 10,
+      "cooldown": 300,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "refereeWhistleLong",
+      "group": "Endurance",
+      "title": "Préparation 5 km",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 300,
+              "role": "work",
+              "sound": "refereeWhistleLong",
+              "name": "Footing léger"
+            }
+          ]
+        },
+        {
+          "repeat": 6,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "work",
+              "sound": "refereeWhistleLong",
+              "name": "Course rapide"
+            },
+            {
+              "seconds": 120,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Trot de récupération"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endurance.pyramid-run",
+      "mode": "custom",
+      "color": "blue",
+      "prepare": 10,
+      "cooldown": 120,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "refereeWhistleLong",
+      "group": "Endurance",
+      "title": "Course en pyramide",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "refereeWhistleLong",
+              "name": "Course"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Marche"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 120,
+              "role": "work",
+              "sound": "refereeWhistleLong",
+              "name": "Course"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Marche"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 180,
+              "role": "work",
+              "sound": "refereeWhistleLong",
+              "name": "Course"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Marche"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 120,
+              "role": "work",
+              "sound": "refereeWhistleLong",
+              "name": "Course"
+            },
+            {
+              "seconds": 60,
+              "role": "rest",
+              "sound": "censor",
+              "name": "Marche"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "refereeWhistleLong",
+              "name": "Course"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoga-mobility.stretch-timer",
+      "mode": "custom",
+      "color": "orange",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "beep",
+      "group": "Yoga & mobilité",
+      "title": "Étirements",
+      "blocks": [
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "beep",
+              "name": "Maintien"
+            },
+            {
+              "seconds": 15,
+              "role": "rest",
+              "sound": "beep",
+              "name": "Transition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoga-mobility.meditation-timer",
+      "mode": "custom",
+      "color": "magenta",
+      "prepare": 0,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "bellGong",
+      "group": "Yoga & mobilité",
+      "title": "Méditation",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 600,
+              "role": "work",
+              "sound": "bellGong",
+              "name": "Durée"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoga-mobility.morning-flow",
+      "mode": "custom",
+      "color": "yellow",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "meditationBell",
+      "group": "Yoga & mobilité",
+      "title": "Yoga du matin",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Salutation au soleil"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Guerrier I"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Guerrier II"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Chien tête en bas"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Posture de l’enfant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yoga-mobility.full-body-stretch",
+      "mode": "custom",
+      "color": "red",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "meditationBell",
+      "group": "Yoga & mobilité",
+      "title": "Mobilité complète",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Ischio-jambiers"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Fléchisseurs de hanche"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Pectoraux"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Épaules"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Dos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recovery.cooldown-timer",
+      "mode": "custom",
+      "color": "green",
+      "prepare": 0,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "bellGong",
+      "group": "Récupération",
+      "title": "Retour au calme",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 300,
+              "role": "work",
+              "sound": "bellGong",
+              "name": "Durée"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recovery.foam-rolling",
+      "mode": "custom",
+      "color": "blue",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "meditationBell",
+      "group": "Récupération",
+      "title": "Rouleau de massage",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Mollets"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Ischio-jambiers"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Quadriceps"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Fessiers"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Haut du dos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recovery.recovery-stretch",
+      "mode": "custom",
+      "color": "orange",
+      "prepare": 10,
+      "cooldown": 0,
+      "cycles": 1,
+      "restBetweenCycles": 0,
+      "soundScheme": "meditationBell",
+      "group": "Récupération",
+      "title": "Étirements doux",
+      "blocks": [
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Nuque"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Épaules"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Ischio-jambiers"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 60,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Fléchisseurs de hanche"
+            }
+          ]
+        },
+        {
+          "repeat": 1,
+          "steps": [
+            {
+              "seconds": 45,
+              "role": "work",
+              "sound": "meditationBell",
+              "name": "Mollets"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
