@@ -1,89 +1,62 @@
 nav [data-do='coherence'] path {
   fill: none;
 }
-
 #coherence {
-  --base: #eef4f3;
-  --surface: #fff;
-  --line: #ccddda;
-  --ink: #163d45;
-  --quiet: #42656a;
-  --sea: #126b66;
+  --base: #191919;
+  --sea: var(--accent);
+  --sky: linear-gradient(#0b1936, #485992 48%, #f6a189 79%);
+  --mountain: #655585;
+  --ridge: #3a3b68;
+  --shore: #202f50;
+  --lake: #14213a;
+}
+#coherence.day {
+  --base: #f3f5ef;
   --sky: linear-gradient(#6ec5d9, #ffdda7 70%, #ffc891);
-  color: var(--ink);
-  background: var(--base);
-  color-scheme: light;
+  --mountain: #688796;
+  --ridge: #426d7c;
+  --shore: #234e61;
+  --lake: #193e50;
 }
-#coherence[data-theme='1'] {
-  --base: #10232d;
-  --surface: #1a343f;
-  --line: #31505c;
-  --ink: #f3fbff;
-  --quiet: #adc7d0;
-  --sea: #86e5ce;
-  --sky: linear-gradient(#10244a, #54558b 63%, #e69a9c);
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: dark) {
-  #coherence[data-theme='2'] {
-    --base: #10232d;
-    --surface: #1a343f;
-    --line: #31505c;
-    --ink: #f3fbff;
-    --quiet: #adc7d0;
-    --sea: #86e5ce;
-    --sky: linear-gradient(#10244a, #54558b 63%, #e69a9c);
-    color-scheme: dark;
-  }
-}
-#coherence nav {
-  color: white;
-  background: #202527;
-}
-#coherence .circle,
-#coherence label,
-#coherence form {
-  background: var(--surface);
-}
-#coherence header {
-  min-height: 60px;
-  padding: 8px 0;
-}
-#coherence header > button:first-child,
-#coherence header > button:last-child {
-  width: 64px;
-  padding: 4px;
-  background: none;
-}
-#coherence header > button:first-child {
-  justify-items: start;
-  text-align: left;
-}
-#coherence header > button:last-child {
-  justify-items: end;
-  text-align: right;
-}
-#coherence .scroll {
-  padding-bottom: 4px;
-}
-#coherence footer {
-  padding: 10px 0;
+.day .stars {
+  display: none;
 }
 #coherence .text-action {
-  font-size: 13px;
-  font-weight: bold;
   color: var(--sea);
+  font-weight: bold;
 }
-#coherence small,
-#coherence p,
-#coherence h3 {
+#coherence p {
   color: var(--quiet);
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 14% 25%, #fff 1px, transparent 1.4px),
+    radial-gradient(circle at 31% 15%, #fffa 0.8px, transparent 1.4px),
+    radial-gradient(circle at 68% 32%, #fff 1px, transparent 1.4px),
+    radial-gradient(circle at 90% 14%, #fffc 1px, transparent 1.4px),
+    radial-gradient(circle at 78% 12%, #fffa 0.8px, transparent 1.4px),
+    radial-gradient(circle at 8% 12%, #fffa 0.8px, transparent 1.4px),
+    radial-gradient(circle at 83% 40%, #fffa 0.8px, transparent 1.4px);
+}
+.sky path:nth-child(1) {
+  fill: var(--mountain);
+}
+.sky path:nth-child(2) {
+  fill: var(--ridge);
+}
+.sky path:nth-child(3) {
+  fill: var(--shore);
+}
+.sky path:nth-child(4) {
+  fill: var(--lake);
 }
 .breath-stage {
   position: relative;
   overflow: hidden;
-  border-radius: 22px;
-  height: clamp(142px, 25dvh, 278px);
+  border-radius: 14px;
+  height: clamp(126px, 20dvh, 232px);
   background: var(--sky);
   isolation: isolate;
 }
@@ -108,8 +81,8 @@ nav [data-do='coherence'] path {
 #sun {
   position: absolute;
   left: 50%;
-  bottom: 40%;
-  width: clamp(48px, 9dvh, 90px);
+  bottom: 50%;
+  width: clamp(48px, 7dvh, 78px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #fffad2;
@@ -126,7 +99,7 @@ nav [data-do='coherence'] path {
   width: 100%;
   text-align: center;
   color: #fff;
-  background: #193e50ed;
+  background: linear-gradient(transparent, #07111fee);
   font-size: clamp(11px, 3.1vw, 14px);
 }
 .breath-stage.breathing {
@@ -141,7 +114,7 @@ nav [data-do='coherence'] path {
   top: 14px;
   left: 50%;
   transform: translateX(-50%);
-  background: #12384cdb;
+  background: #141414bd;
   border-radius: 25px;
   padding: 7px 16px;
   display: flex;
@@ -161,6 +134,9 @@ nav [data-do='coherence'] path {
   width: 100%;
   font-size: 18px;
   font-weight: bold;
+}
+.breath-title strong {
+  font-size: 24px;
 }
 .breath-title svg {
   width: 18px;
@@ -197,14 +173,14 @@ nav [data-do='coherence'] path {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin: 12px 0;
+  margin: 0;
 }
 .breath-presets button {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  min-height: 52px;
+  min-height: 49px;
   padding: 8px 11px;
   text-align: left;
   font-size: 13px;
@@ -214,28 +190,17 @@ nav [data-do='coherence'] path {
 .breath-presets b {
   font-size: 22px;
   flex-shrink: 0;
-  color: var(--sea);
+  color: var(--quiet);
 }
 .breath-presets button[aria-pressed='true'] {
   border-color: var(--sea);
-  background: color-mix(in srgb, var(--sea) 14%, var(--surface));
+  color: var(--sea);
+  background: color-mix(in srgb, var(--sea) 7%, var(--surface));
   font-weight: bold;
 }
-.breath-quick {
-  display: flex;
-  gap: 5px;
-}
-.breath-quick button {
-  flex: 1;
-  background: var(--surface);
-  font-size: 12px;
-  padding: 12px 0;
-  border-radius: 20px;
-}
-.breath-quick [aria-pressed='true'] {
-  background: var(--sea);
-  color: var(--base);
-  font-weight: bold;
+
+.breath-presets button[aria-pressed='true'] b {
+  color: var(--sea);
 }
 .breath-status {
   grid-template-columns: 1fr 1fr;
@@ -338,9 +303,6 @@ nav [data-do='coherence'] path {
   background: var(--base);
 }
 @media (max-width: 360px) {
-  #coherence {
-    padding-inline: 8px;
-  }
   .breath-presets button {
     font-size: 12px;
     padding: 6px;
@@ -350,10 +312,6 @@ nav [data-do='coherence'] path {
   }
 }
 @media (max-height: 520px) {
-  #coherence header {
-    min-height: 38px;
-    padding: 0;
-  }
   #coherence footer {
     padding: 3px 0;
   }

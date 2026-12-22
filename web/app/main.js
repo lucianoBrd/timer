@@ -59,16 +59,24 @@ async function start() {
     sessionTools: '<button class="metro-shortcut" data-do="metro:toggle" hidden></button>',
     onMount: metronome.sync,
   })
+  const coherence = createCoherence(shared)
+  const pace = createPace(shared)
+  const panels = [
+    { id: 'timers', title: 'Minuteurs', symbol: 'timer', ...timers.preferences },
+    { id: 'metro', title: 'Métronome', symbol: 'metro', ...metronome.preferences },
+    { id: 'coherence', title: 'Cohérence', symbol: 'coherence', ...coherence.preferences },
+    { id: 'pace', title: 'Allure', symbol: 'pace', ...pace.preferences },
+  ]
   const tabs = [
     { id: 'mine', title: 'Mes minuteurs', label: 'Minuteurs', symbol: 'heart', page: timers },
     { id: 'models', title: 'Modèles', page: timers },
     { id: 'metro', title: 'Métronome', page: metronome },
-    { id: 'coherence', title: 'Cohérence', page: createCoherence(shared) },
-    { id: 'pace', title: 'Allure', page: createPace(shared) },
+    { id: 'coherence', title: 'Cohérence', page: coherence },
+    { id: 'pace', title: 'Allure', page: pace },
     {
       id: 'settings',
       title: 'Réglages',
-      page: createSettings({ ...shared, prefs, play: signals.play, offline }),
+      page: createSettings({ ...shared, prefs, panels, offline }),
     },
   ]
   const pages = [...new Set(tabs.map((tab) => tab.page))]
@@ -80,5 +88,5 @@ async function start() {
 
 start().catch((error) => {
   console.error(error)
-  $('#app').textContent = 'Impossible de démarrer TimerPlus. Rechargez la page.'
+  $('#app').textContent = 'Impossible de démarrer Timer. Rechargez la page.'
 })

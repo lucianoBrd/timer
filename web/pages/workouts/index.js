@@ -1,6 +1,7 @@
 import { createLibrary } from './library.js'
 import { createEditor } from './editor.js'
 import { createSession } from './session.js'
+import { timerPreferences } from './preferences.js'
 
 export function createWorkouts(deps) {
   const library = createLibrary(deps)
@@ -60,5 +61,13 @@ export function createWorkouts(deps) {
     else if (current === editor) action('discard')
     else if (library.screen === 'preview') action('back')
   }
-  return { open, restore, action, active: player.active, space, escape }
+  return {
+    open,
+    restore,
+    action,
+    active: player.active,
+    space,
+    escape,
+    preferences: timerPreferences(deps),
+  }
 }

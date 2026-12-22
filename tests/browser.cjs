@@ -40,6 +40,11 @@ require('node:fs').mkdirSync('.local', { recursive: true })
     const cdp = await p.context().newCDPSession(p)
     const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors')
     assert.deepEqual(installabilityErrors, [])
+    assert.equal(await p.title(), 'Timer')
+    const manifest = await p.evaluate(async () => (await fetch('./app.webmanifest')).json())
+    assert.equal(manifest.name, 'Timer')
+    assert.equal(manifest.short_name, 'Timer')
+    assert.ok(manifest.icons.some((icon) => icon.purpose === 'maskable'))
     await p.setViewportSize({ width: 568, height: 320 })
     assert.ok(
       await p.evaluate(
@@ -51,6 +56,22 @@ require('node:fs').mkdirSync('.local', { recursive: true })
     await p.context().setOffline(true)
     await p.reload()
     await p.waitForSelector('#pause')
+    const dimensions = await p.evaluate(async (icons) => {
+      const links = Array.from(
+        document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]'),
+        (link) => ({ src: link.href, sizes: link.sizes.value }),
+      )
+      return Promise.all(
+        [...icons, ...links].map(async ({ src, sizes }) => {
+          const image = new Image()
+          image.src = src
+          await image.decode()
+          return [sizes, image.naturalWidth + 'x' + image.naturalHeight]
+        }),
+      )
+    }, manifest.icons)
+    assert.equal(dimensions.length, manifest.icons.length + 2)
+    for (const [declared, actual] of dimensions) assert.equal(actual, declared)
     const decoded = await p.evaluate(async () => {
       const context = new AudioContext()
       const { sounds } = await (await fetch('./catalog.json')).json()

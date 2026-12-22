@@ -1,5 +1,5 @@
 import { format } from '../../shared/time.js'
-import { icon } from '../../shared/ui.js'
+import { icon, settingsButton } from '../../shared/ui.js'
 import { distances, calculatePace, parseValue } from './model.js'
 const empty = { meters: '', hours: '', minutes: '', seconds: '', split: '400' }
 const pad = (n) => String(n).padStart(2, '0')
@@ -8,29 +8,58 @@ const field = (key, label, placeholder, unit = '', decimal = true) => `<label cl
 </label>`
 
 export function createPace({ root, read, save, nav }) {
+  const choices = [100, 200, 400, 500, 1000, 2000, 5000]
+  let preferred = read('paceSplit', 400)
+  if (!choices.includes(preferred)) preferred = 400
+  const blank = () => ({ ...empty, split: String(preferred) })
   return {
+    preferences: {
+      summary: () => `Passage par défaut · ${preferred} m`,
+      mount(panel) {
+        panel.innerHTML = `<h3>Temps de passage</h3><article><label>Distance par défaut
+          <select id="default-split">${choices.map((n) => `<option value="${n}" ${n === preferred ? 'selected' : ''}>${n} m</option>`).join('')}</select>
+          </label></article><p>Cette distance s’applique après réinitialisation. Vous pouvez ajuster chaque passage directement dans Allure.</p>`
+        panel.querySelector('select').onchange = (e) => {
+          const previous = preferred
+          preferred = Number(e.target.value)
+          save('paceSplit', preferred)
+          const current = read('pace', blank())
+          if (
+            !current.meters &&
+            !current.hours &&
+            !current.minutes &&
+            !current.seconds &&
+            Number(current.split) === previous
+          ) {
+            save('pace', blank())
+            const split = root.querySelector('#pace-form [name=split]')
+            if (split) split.value = preferred
+          }
+        }
+      },
+    },
     open() {
-      root.innerHTML = `<section class="single" id="pace">
-    <header><div></div><h2>Vitesse & allure</h2><button class="circle" id="pace-clear" aria-label="Réinitialiser le calcul">${icon('reset')}</button></header>
+      root.innerHTML = `<section class="single activity" id="pace">
+    <header><button class="circle" id="pace-clear" aria-label="Réinitialiser le calcul">${icon('reset')}</button><h2>Vitesse & allure</h2>${settingsButton('pace', 'Allure')}</header>
     <div class="scroll"><form id="pace-form" novalidate>
-      <div class="pace-picks">${distances.map(([meters, title]) => `<button type="button" data-meters="${meters}">${title}</button>`).join('')}</div>
+      <h3>Distance de la course</h3><div class="pace-picks choices">${distances.map(([meters, title]) => `<button type="button" data-meters="${meters}">${title}</button>`).join('')}</div>
       ${field('meters', 'Distance de la course', 'Distance', 'm')}
-      <fieldset><legend>Chrono réalisé ou estimé</legend><div class="pace-clock">
+      <h3 id="pace-chrono">Chrono</h3><div role="group" aria-labelledby="pace-chrono"><div class="pace-clock">
         ${field('hours', 'Heures', '00', '', false)}${field('minutes', 'Minutes', '00', '', false)}${field('seconds', 'Secondes', '00')}
-      </div></fieldset>
+      </div></div>
       <small id="pace-error" role="alert"></small>
-      <button type="submit" class="primary">Calculer</button>
+      <h3>Résultats</h3>
       <div class="pace-results" aria-live="polite">
         <div>Vitesse moyenne<strong id="pace-speed">—</strong>km/h</div>
         <div>Allure<strong id="pace-km">—</strong>min/km</div>
       </div>
       <div class="pace-leg">
         <h3>Temps de passage</h3>
-        <div>${field('split', 'Distance de passage', '400', 'm')}
+        <div>${field('split', 'Distance de passage', 'Distance', 'm')}
         <strong id="pace-split" aria-live="polite">—</strong></div>
         <small id="split-error" role="alert"></small>
       </div>
-    </form></div>${nav()}</section>`
+    </form></div><footer><button form="pace-form" type="submit" class="primary">Calculer</button></footer>${nav()}</section>`
       const form = root.querySelector('#pace-form')
       const fields = form.elements
       const set = (id, value) => {
@@ -80,8 +109,8 @@ export function createPace({ root, read, save, nav }) {
         e.preventDefault()
         update(true)
       }
-      root.querySelector('#pace-clear').onclick = () => fill(empty)
-      fill(read('pace', empty))
+      root.querySelector('#pace-clear').onclick = () => fill(blank())
+      fill(read('pace', blank()))
     },
   }
 }

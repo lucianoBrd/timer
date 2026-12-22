@@ -5,7 +5,8 @@ export function updateMediaSession({ playing, offset, cadence, start, stop }) {
     if (playing || offset) {
       media.metadata = new MediaMetadata({
         title: 'Métronome · ' + cadence + ' pas/min',
-        artist: 'TimerPlus',
+        artist: 'Timer',
+        artwork: [{ src: './timer-512.png', sizes: '512x512', type: 'image/png' }],
       })
     } else media.metadata = null
     for (const [key, fn] of Object.entries({

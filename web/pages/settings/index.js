@@ -1,42 +1,57 @@
-import { header } from '../../shared/ui.js'
-export function createSettings({ root, nav, prefs, play, save, wake, offline }) {
-  function options() {
-    root.innerHTML = `<section class="single">${header('Réglages')}
-  <div class="scroll"><h3>Signaux</h3><article>
-  <label>Volume <input type="range" min="0" max="100" data-pref="volume" value="${prefs.volume}"></label>
-  ${[
-    ['countdown', 'Décompte sonore de 3 s'],
-    ['voice', 'Annonces vocales'],
-    ['vibrate', 'Vibrations'],
-    ['awake', 'Garder l’écran allumé'],
-  ]
-    .map(
-      ([k, v]) =>
-        `<label>${v}<input type="checkbox" data-pref="${k}" ${prefs[k] ? 'checked' : ''}></label>`,
-    )
-    .join('')}
-  </article><button data-do="test" class="wide">Écouter le signal</button>
-  <h3>Application</h3><article><label>TimerPlus <small id="status">Préparation du cache…</small></label></article>
-  <p>Pour installer TimerPlus, utilisez « Installer l’application » ou « Sur l’écran d’accueil » dans le menu du navigateur.</p>
-  <p>Les séances restent sur cet appareil. Gardez cette fenêtre ouverte au premier plan pour entendre les alertes. Voix, vibrations et veille dépendent du navigateur.</p></div>${nav()}</section>`
+import { header, icon, circle, toggle, esc } from '../../shared/ui.js'
 
+export function createSettings({ root, modal, nav, prefs, panels, save, wake, offline }) {
+  function open() {
+    root.innerHTML = `<section class="single activity" id="settings">${header('Réglages')}
+      <div class="scroll">
+        <h3>Général</h3>
+        <article>${toggle('awake', '<span>Garder l’écran allumé<small>Pendant les séances</small></span>', prefs.awake)}</article>
+        <h3>Par activité</h3>
+        ${panels
+          .map(
+            ({ id, title, symbol, summary }) => `
+          <button class="preference-row" data-do="settings:${id}" aria-haspopup="dialog">
+            ${icon(symbol)}<span><strong>${title}</strong><small>${esc(summary())}</small></span>${icon('arrow')}
+          </button>`,
+          )
+          .join('')}
+        <h3>Application</h3>
+        <details><summary><img src="./timer-192.png" alt="" width="40" height="40"><strong>Timer</strong><small id="status">Préparation du cache…</small>${icon('arrow')}</summary>
+        <p>Pour installer Timer, choisissez « Installer l’application » ou « Sur l’écran d’accueil » dans le menu du navigateur.</p>
+        <p>Les données restent sur cet appareil. Gardez Timer au premier plan pour entendre les alertes. La voix, les vibrations et la veille dépendent du navigateur.</p></details>
+      </div>${nav()}</section>`
     const status = root.querySelector('#status')
     offline.then((available) => {
       status.textContent = available ? 'Disponible hors connexion' : 'Cache hors ligne indisponible'
+      status.classList.toggle('ready', available)
     })
-    root.querySelector('section').oninput = (e) => {
-      const el = e.target
-      if (el.dataset.pref) {
-        prefs[el.dataset.pref] = el.type === 'range' ? Number(el.value) : el.checked
-        save('options', prefs)
-        if (el.dataset.pref === 'awake') wake()
-      }
+    root.querySelector('[data-pref="awake"]').onchange = (event) => {
+      prefs.awake = event.target.checked
+      save('options', prefs)
+      wake()
     }
   }
-  return {
-    open: options,
-    action(command) {
-      if (command === 'test') play('beep')
-    },
+
+  // Both entry points mount the same controls without navigating away from a session.
+  function action(id) {
+    const panel = panels.find((p) => p.id === id)
+    if (!panel) return
+    modal.innerHTML = `<div class="preferences">
+      <header><h2 id="panel-title">${panel.title}</h2>${circle('cancel', 'Fermer', 'close')}</header>
+      <div class="panel-content"></div></div>`
+    modal.setAttribute('aria-labelledby', 'panel-title')
+    const cleanup = panel.mount(modal.querySelector('.panel-content'))
+    modal.addEventListener(
+      'close',
+      () => {
+        cleanup?.()
+        modal.removeAttribute('aria-labelledby')
+        const summary = root.querySelector('#settings [data-do="settings:' + id + '"] small')
+        if (summary) summary.textContent = panel.summary()
+      },
+      { once: true },
+    )
+    modal.showModal()
   }
+  return { open, action }
 }

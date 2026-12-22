@@ -1,4 +1,4 @@
-# TimerPlus, Métronome, Cohérence et Allure
+# Timer, Métronome, Cohérence et Allure
 
 ## Allure • RunMotion
 

@@ -1,4 +1,4 @@
-import { icon } from '../../shared/ui.js'
+import { icon, settingsButton } from '../../shared/ui.js'
 import { format } from '../../shared/time.js'
 import { exercises, dayId, stats } from './breath.js'
 export const button = (key, text, cls = '') =>
@@ -18,7 +18,7 @@ export const dateLabel = (date) =>
 
 function landscape() {
   return `<div class="sky" aria-hidden="true">
-    <div class="sunpath"><div id="sun"></div></div>
+    <div class="stars"></div><div class="sunpath"><div id="sun"></div></div>
     <svg viewBox="0 0 400 150" preserveAspectRatio="none">
       <path fill="#688796" d="M0 24L61 49 90 44 156 82 245 68 321 27 345 29 400 4V150H0Z"/>
       <path fill="#426d7c" d="M0 0L42 33 65 34 134 76 185 88 209 86 269 78 333 52 365 53 400 27V150H0Z"/>
@@ -34,18 +34,18 @@ export function main(cfg, session, playing) {
   const controls = session
     ? `<div class="breath-status"><div>Temps restant<strong id="breath-time"></strong></div><div>Respirations restantes<strong id="breath-count"></strong></div></div>
       <progress id="breath-progress" max="1"></progress><p id="breath-tip"></p>`
-    : `<div class="breath-config"><button data-do="coherence:config" class="breath-title"><span>${titleFor(cfg)}</span>${icon('edit')}</button>
+    : `<div class="breath-config"><button data-do="coherence:config" class="breath-title"><strong>${titleFor(cfg)}</strong>${icon('edit')}</button>
       <div class="breath-values"><button data-do="coherence:config">Inspiration<b>${cfg.inhale} s</b></button>
       <button data-do="coherence:config">Expiration<b>${cfg.exhale} s</b></button>
       <button data-do="coherence:config">Durée<b>${cfg.minutes} min</b></button></div>
-      <div class="breath-presets">${exercises.map(([name, a, b], i) => `<button data-do="coherence:preset:${i}" aria-pressed="${a === cfg.inhale && b === cfg.exhale}"><span>${name}</span><b>${a}/${b}</b></button>`).join('')}</div>
-      <div class="breath-quick">${[1, 3, 5, 10, 15].map((m) => `<button data-do="coherence:minutes:${m}" aria-pressed="${cfg.minutes === m}">${m} min</button>`).join('')}</div></div>`
-  return `<header>${button(session ? 'guidance' : 'reminders', session ? 'Guide' : 'Rappels', 'text-action')}<h2>Cohérence</h2>${button('settings', icon('settings'), 'circle')}</header>
+      <h3>Exercices</h3><div class="breath-presets">${exercises.map(([name, a, b], i) => `<button data-do="coherence:preset:${i}" aria-pressed="${a === cfg.inhale && b === cfg.exhale}"><span>${name}</span><b>${a}/${b}</b></button>`).join('')}</div>
+      <h3>Durée</h3><div class="breath-quick choices">${[1, 3, 5, 10, 15].map((m) => `<button data-do="coherence:minutes:${m}" aria-pressed="${cfg.minutes === m}">${m} min</button>`).join('')}</div></div>`
+  return `<header>${session ? '<div></div>' : button('reminders', icon('bell'), 'circle')}<h2>Cohérence</h2>${settingsButton('coherence', 'Cohérence')}</header>
       <div class="scroll"><div class="breath-stage ${session ? 'breathing' : ''}">${landscape()}
       ${session ? '<div class="breath-instruction"><strong id="breath-phase" aria-live="polite"></strong><span id="breath-sec"></span></div>' : '<div class="breath-caption">Inspirez à la montée · Expirez à la descente</div>'}</div>
       ${controls}</div>
-      <footer>${button('toggle', playing ? 'Pause' : session ? 'Reprendre' : 'Commencer', 'primary')}
-      ${session ? button('stop', 'Finir', 'text-action') : button('journal', 'Journal', 'text-action')}</footer>`
+      <footer>${button('toggle', icon(playing ? 'pause' : 'play') + (playing ? 'Pause' : session ? 'Reprendre' : 'Commencer'), 'primary')}
+      ${session ? button('stop', 'Finir', 'text-action') : button('journal', icon('journal'), 'circle')}</footer>`
 }
 export function journal(entries, month, selected) {
   const totals = stats(entries)
@@ -79,7 +79,7 @@ export function journal(entries, month, selected) {
 }
 export function alarms(reminders) {
   return `<header>${button('home', icon('back'), 'circle')}<h2>Rappels</h2><div></div></header>
-      <div class="scroll"><p>Les rappels quotidiens fonctionnent tant que TimerPlus reste actif. Importez le fichier dans votre calendrier pour recevoir les rappels même après fermeture.</p>
+      <div class="scroll"><p>Les rappels quotidiens fonctionnent tant que Timer reste actif. Importez le fichier dans votre calendrier pour recevoir les rappels même après fermeture.</p>
       ${reminders.map((t, i) => `<div class="record"><b>${t}</b>${button('remove:' + i, 'Supprimer')}</div>`).join('')}
       <form id="new-reminder"><label>Heure<input type="time" required value="09:00" name="time"></label>
       <footer><button class="primary">Ajouter</button></footer></form>

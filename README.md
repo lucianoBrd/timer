@@ -1,10 +1,12 @@
-# TimerPlus en PWA
+# Timer
+
+![Logo de Timer](web/favicon.png)
 
 Version personnelle en français de TimerPlus Android 2.0.8 avec les onglets Métronome et Cohérence inspirés de Running Metronome 1.5.4 et Coherence 4.216.1730. L’application fonctionne sans BlueStacks, sans serveur distant et sans dépendance npm à installer.
 
 ## Ouvrir et installer
 
-Avec Node 24, double-cliquer sur **TimerPlus.cmd** sous Windows, ou exécuter `npm start` (PowerShell accepte `npm.cmd start`). Ouvrir [TimerPlus](http://127.0.0.1:4280/) puis vérifier la mention « Disponible hors connexion » dans Réglages. Choisir « Installer TimerPlus » dans le menu de Chrome ou Edge. Conserver cette adresse et ce profil pour retrouver les données.
+Avec Node 24, double-cliquer sur **Timer.cmd** sous Windows, ou exécuter `npm start` (PowerShell accepte `npm.cmd start`). Ouvrir [Timer](http://127.0.0.1:4280/) puis vérifier la mention « Disponible hors connexion » dans Réglages. Choisir « Installer Timer » dans le menu de Chrome ou Edge. Conserver cette adresse et ce profil pour retrouver les données.
 
 Le serveur écoute uniquement sur cet ordinateur. Fermer sa fenêtre ou utiliser Ctrl+C pour l’arrêter. Une ouverture en file:// ne permet pas l’installation. La [version GitHub Pages](https://lucianobrd.github.io/timer/) est publiée par `.github/workflows/pages.yml` sur les envois vers `main`. Les sauvegardes du navigateur sont distinctes pour le site publié et la version locale.
 
@@ -16,15 +18,25 @@ Le serveur écoute uniquement sur cet ordinateur. Fermer sa fenêtre ou utiliser
 - En cours de séance, utiliser le bouton central pour suspendre ou reprendre. Les flèches changent de phase. Le chronomètre poursuit le comptage après chaque signal. Après rechargement, toucher la page pour réactiver l’audio si le navigateur l’exige.
 - Les données sont stockées dans le navigateur. Les vider efface les séances personnelles. Les alertes peuvent être suspendues hors premier plan, en veille ou après fermeture. L’horloge est recalculée à la reprise. La voix, la vibration et le maintien de l’écran allumé dépendent de l’appareil.
 
+## Réglages
+
+L’onglet **Réglages** regroupe les préférences et affiche un résumé pour chaque activité. Le bouton à curseurs en haut à droite ouvre le même panneau depuis l’activité en cours. Les modifications sont enregistrées immédiatement sur l’appareil. Fermer le panneau avec la croix ou Échap.
+
+- **Général** permet de garder l’écran allumé pendant les séances. Cette option dépend du navigateur.
+- **Minuteurs** regroupe le volume des signaux, le décompte, les annonces vocales et les vibrations. Les listes **Modèles** et **Minuteurs** partagent ces préférences.
+- **Métronome** regroupe le son, le volume indépendant et le thème clair.
+- **Cohérence** regroupe la musique, le guidage et les modes Jour, Nuit et Auto. Nuit est le choix initial pour les nouvelles installations. Le choix précédent reste enregistré.
+- **Allure** permet de choisir la distance de passage par défaut. Elle s’applique au prochain calcul réinitialisé et préserve le calcul en cours.
+
 ## Métronome de course
 
 1. Ouvrir **Métronome** et choisir de 70 à 200 pas/min par incréments de 2. Les boutons − et + permettent de passer d’une extrémité à l’autre.
 2. En **Simple**, le signal marque un pas sur deux. En **Double**, deux timbres alternent à chaque pas. À 180 pas/min, cela donne respectivement 90 et 180 sons par minute.
-3. Choisir un son de 1 à 6. **Écouter** joue cinq cycles de démonstration à 100 cycles/min. Le volume indépendant agit uniquement sur le métronome. Lorsqu’il est désactivé, régler le volume de l’appareil.
-4. Choisir **Libre**, une durée de 5, 10, 15 ou 20 minutes, ou ajouter jusqu’à quatre durées entre 1 minute et 2 h 59. Pour retirer une durée personnelle, la sélectionner puis toucher **Supprimer**. Changer d’objectif remet le temps à zéro.
+3. Toucher la ligne **Son** et choisir un son de 1 à 6. **Écouter** joue cinq cycles de démonstration à 100 cycles/min. Le volume indépendant agit uniquement sur le métronome. Lorsqu’il est désactivé, régler le volume de l’appareil.
+4. Toucher **Objectif** pour choisir **Libre**, une durée de 5, 10, 15 ou 20 minutes, ou ajouter jusqu’à quatre durées entre 1 minute et 2 h 59. Pour retirer une durée personnelle, la sélectionner puis toucher **Supprimer**. Changer d’objectif remet le temps à zéro.
 5. Toucher **Démarrer**. La flèche circulaire remet le temps à zéro. Le carré arrête la lecture. À la durée cible, le métronome s’arrête et joue un signal final.
 
-Le métronome continue dans les autres onglets de TimerPlus. Pendant une séance, le bouton de cadence permet de le suspendre et de le reprendre séparément. La pause de la séance ne suspend pas le métronome. Le soleil et la lune changent le thème de cet onglet. Le navigateur conserve les réglages. La reprise après fermeture demande un geste pour activer le son.
+Le métronome continue dans les autres onglets de Timer. Pendant une séance, le bouton de cadence permet de le suspendre et de le reprendre séparément. La pause de la séance ne suspend pas le métronome. Le navigateur conserve les réglages. La reprise après fermeture demande un geste pour activer le son.
 
 ## Cohérence
 
@@ -32,8 +44,8 @@ Le métronome continue dans les autres onglets de TimerPlus. Pendant une séance
 2. Choisir une durée rapide ou toucher le crayon pour régler la durée de 1 à 600 minutes et les deux phases de 1 à 999 secondes au dixième près.
 3. Toucher **Commencer**. Le soleil monte à l’inspiration et descend à l’expiration. Les réglages en haut à droite permettent de modifier la musique, les sons des phases, le carillon final, les vibrations, les messages et le thème. Ils restent accessibles pendant la séance.
 4. Quitter l’onglet suspend la respiration. Le métronome reste indépendant. **Finir** permet de conserver la durée déjà effectuée ou d’abandonner. Une séance complète rejoint automatiquement le journal.
-5. **Journal** affiche les durées, les respirations estimées à partir des intervalles, les séries de jours et le calendrier. Toucher une séance pour corriger sa durée ou la supprimer. **Exporter** génère un CSV avec les dates en UTC. Les données restent dans ce navigateur.
-6. **Rappels** permet de définir plusieurs horaires quotidiens. Les rappels web dépendent de l’exécution de la page et des autorisations du navigateur. Pour les recevoir après fermeture, importer le fichier .ics dans son calendrier. Les changements effectués ensuite dans la PWA ne modifient pas les événements déjà importés.
+5. Le bouton **Journal** en forme de carnet affiche les durées, les respirations estimées à partir des intervalles, les séries de jours et le calendrier. Toucher une séance pour corriger sa durée ou la supprimer. **Exporter** génère un CSV avec les dates en UTC. Les données restent dans ce navigateur.
+6. La cloche **Rappels** permet de définir plusieurs horaires quotidiens. Les rappels web dépendent de l’exécution de la page et des autorisations du navigateur. Pour les recevoir après fermeture, importer le fichier .ics dans son calendrier. Les changements effectués ensuite dans la PWA ne modifient pas les événements déjà importés.
 
 ## Allure
 
@@ -41,9 +53,13 @@ Sélectionner **10 km**, **Semi-marathon** ou **Marathon**, ou saisir une distan
 
 Le calcul suit les conventions du [calculateur RunMotion](https://run-motion.com/calcul-vitesse-moyenne-allure/). Le semi-marathon utilise 21 097 m. L’allure en min/km utilise la vitesse exacte et le temps de passage utilise la vitesse affichée à deux décimales. Les deux durées sont tronquées à la seconde. La distance de passage est modifiable et vaut 400 m initialement. Le bouton fléché réinitialise les valeurs enregistrées localement.
 
+## Identité visuelle
+
+Le [logo de Timer](assets/timer.png) reprend le lion LMC dans un chronomètre. Le dossier `web/` contient les icônes de la PWA, du navigateur et de l’écran d’accueil. Le visuel haute définition reste en dehors du cache hors ligne.
+
 ## Architecture
 
-TimerPlus utilise des modules JavaScript natifs et adapte [Feature-Sliced Design](https://fsd.how/docs/get-started/overview/) à la taille de la PWA. Les six onglets s’appuient sur cinq modules. **Minuteurs** et **Modèles** partagent le même éditeur et le même moteur de séance.
+Timer utilise des modules JavaScript natifs et adapte [Feature-Sliced Design](https://fsd.how/docs/get-started/overview/) à la taille de la PWA. Les six onglets s’appuient sur cinq modules. **Minuteurs** et **Modèles** partagent le même éditeur et le même moteur de séance.
 
 | Dossier | Responsabilité | Imports autorisés |
 | --- | --- | --- |
@@ -73,18 +89,19 @@ Par exemple, pour modifier une formule d’allure, intervenir dans [model.js](we
 
 2. Dans [main.js](web/app/main.js), importer `createDemo` depuis `../pages/demo/index.js` et ajouter `{ id: 'demo', title: 'Démo', symbol: 'heart', page: createDemo(shared) }` à `tabs`. Réserver les identifiants d’onglets à la navigation. La commande `metro:toggle` montre comment piloter un autre onglet depuis `app`.
 3. Si nécessaire, ajouter `leave()` pour suspendre une activité quand on quitte la page et `active()` pour signaler un besoin de maintien de l’écran allumé. Lier les styles propres à la page dans [web/index.html](web/index.html). Le build inclut automatiquement les fichiers de `web/` dans le cache.
-4. Ajouter les tests de calcul dans `tests/*.test.js` et les parcours Chrome dans `tests/*.cjs`. Enregistrer tout nouveau parcours dans [tools/test-browser.js](tools/test-browser.js).
+4. Pour proposer des préférences, exposer `preferences.summary()` et `preferences.mount(panel)` sur la page, puis la référencer dans `panels` dans [main.js](web/app/main.js). Utiliser `settingsButton(id, titre)` dans son en-tête. Le panneau peut renvoyer une fonction de nettoyage à la fermeture. Voir [l’exemple des minuteurs](web/pages/workouts/preferences.js).
+5. Ajouter les tests de calcul dans `tests/*.test.js` et les parcours Chrome dans `tests/*.cjs`. Enregistrer tout nouveau parcours dans [tools/test-browser.js](tools/test-browser.js).
 
 ## Développement
 
 Avec Node 24 et Chrome installés, exécuter `npm ci --ignore-scripts` une fois pour installer les outils de développement, puis `npm run check`. Sous PowerShell, utiliser `npm.cmd` si nécessaire.
 
-- `npm run check` vérifie le formatage, exécute les tests, construit la PWA et lance les quatre parcours Chrome.
+- `npm run check` vérifie le formatage, exécute les tests, construit la PWA et lance les cinq parcours Chrome.
 - `npm run format` applique Prettier au JavaScript et au CSS.
 - `npm test` vérifie les calculs, les données, la navigation et les [règles d’import](tests/architecture.test.js).
 - `node tests/pace-browser.cjs https://lucianobrd.github.io/timer/` vérifie le calculateur publié et son cache dans un profil Chrome temporaire. Sans URL, ce test utilise le serveur local.
 - `npm run build` recrée `dist/` avec un cache versionné. Fermer les onglets précédents pour activer une nouvelle version.
-- `npm run test:browser` sert le dernier build sous `/timer/` sur un port local temporaire. Il teste les minuteurs, le métronome, la cohérence et l’allure, y compris hors connexion. Les captures restent dans `.local/`.
+- `npm run test:browser` sert le dernier build sous `/timer/` sur un port local temporaire. Il teste les minuteurs, le métronome, la cohérence, l’allure et les réglages, y compris hors connexion. Les captures restent dans `.local/`.
 
 Le [workflow GitHub Pages](.github/workflows/pages.yml) lance les mêmes contrôles pour les demandes de fusion vers `main`. Il déploie après leur réussite lors d’un envoi vers `main` ou d’un déclenchement manuel.
 

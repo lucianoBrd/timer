@@ -1,0 +1,177 @@
+#settings article small,
+.preference-row small {
+  margin-top: 4px;
+}
+.preference-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: var(--paper);
+  gap: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+}
+.preference-row svg:first-child {
+  color: var(--lime);
+  width: 28px;
+  height: 28px;
+}
+.preference-row strong {
+  font-size: 23px;
+}
+.preference-row svg:last-child {
+  margin-left: auto;
+  width: 18px;
+  color: var(--muted);
+}
+#settings details {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 14px;
+}
+#settings summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+#settings summary::-webkit-details-marker {
+  display: none;
+}
+#settings summary img {
+  border-radius: 10px;
+}
+#settings summary strong {
+  font-size: 23px;
+}
+#settings summary svg {
+  width: 18px;
+  color: var(--muted);
+}
+#settings details[open] summary svg {
+  transform: rotate(90deg);
+}
+#status {
+  margin-left: auto;
+  text-align: right;
+  font-size: 12px;
+  line-height: 18px;
+}
+#status.ready {
+  color: var(--lime);
+}
+@media (max-height: 640px) {
+  .preference-row {
+    padding: 10px 12px;
+    margin-bottom: 6px;
+  }
+  .preference-row small {
+    font-size: 12px;
+  }
+  #settings details {
+    padding: 12px;
+  }
+}
+#settings p {
+  text-align: left;
+  max-width: none;
+  margin: 14px 0 0;
+}
+dialog:has(.preferences) {
+  padding: 0;
+  width: min(94vw, 420px);
+  max-height: 90dvh;
+  background: #191919;
+  border-color: #393939;
+  box-shadow: 0 20px 60px #0007;
+}
+.preferences {
+  padding: 0 16px 12px;
+}
+.preferences header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #191919;
+  text-align: left;
+  padding-inline: 5px;
+}
+.preferences h3:first-child {
+  margin-top: 6px;
+}
+.preferences p {
+  font-size: 13px;
+  color: #bdbdbd;
+  text-align: left;
+  padding: 0 10px;
+  margin: 10px 0;
+}
+.preferences select {
+  width: auto;
+  max-width: 55%;
+  padding: 10px;
+}
+.preferences input[type='range'] {
+  padding: 0;
+  flex: 1;
+  cursor: pointer;
+}
+.preferences output {
+  text-align: right;
+  min-width: 46px;
+  font-variant-numeric: tabular-nums;
+}
+.preferences .listen {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  color: var(--lime);
+}
+input.switch {
+  flex: none;
+  appearance: none;
+  cursor: pointer;
+  width: 44px;
+  height: 26px;
+  border-radius: 20px;
+  margin: 0;
+  padding: 3px;
+  background: #555;
+}
+input.switch::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+}
+input.switch:checked {
+  background: var(--lime);
+}
+input.switch:checked::before {
+  transform: translateX(18px);
+  background: #191919;
+}
+@media (forced-colors: active) {
+  input.switch {
+    appearance: auto;
+  }
+  input.switch::before {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  dialog:has(.preferences) {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: none;
+    border-radius: 24px 24px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

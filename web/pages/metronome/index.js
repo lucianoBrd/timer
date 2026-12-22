@@ -1,6 +1,6 @@
 import { $, icon } from '../../shared/ui.js'
 import { makeLoop, nextCadence, presets, timeLabel } from './beat.js'
-import { view } from './view.js'
+import { view, soundPanel } from './view.js'
 import { updateMediaSession } from './media.js'
 const initial = {
   cadence: 180,
@@ -125,12 +125,11 @@ export function createMetronome({ root, modal, read, save, nav, notify, audio, w
     wake()
     updateMediaSession({ playing, offset, cadence: cfg.cadence, start, stop })
     onPlayback({ playing, offset, cadence: cfg.cadence })
+    syncListen()
     if (!isHere()) return
     const toggle = $('#metro-toggle')
     toggle.innerHTML =
       icon(playing ? 'pause' : 'play') + (playing ? 'Pause' : offset ? 'Reprendre' : 'Démarrer')
-    $('#metro-listen').disabled = playing
-    $('#metro-listen').textContent = preview ? 'Arrêter' : 'Écouter'
     $('#metro-stop').disabled = !playing && !offset
     $('#metro-reset').disabled = !playing && !offset
     $('#target').disabled = playing
@@ -159,23 +158,61 @@ export function createMetronome({ root, modal, read, save, nav, notify, audio, w
     root.innerHTML = view(cfg, nav)
     $('#metro .scroll').scrollTop = scroll
     $('#cadence').oninput = (e) => changeCadence(Number(e.target.value))
-    $('#gain').onchange = (e) => {
-      cfg.gain = e.target.checked
-      volume()
-      render()
-    }
-    if (cfg.gain)
-      $('#metro-volume').oninput = (e) => {
-        cfg.volume = Number(e.target.value)
-        $('#metro output').textContent = cfg.volume + ' %'
-        volume()
-      }
+    paintScale()
     $('#target').onchange = (e) => {
       cfg.target = Number(e.target.value)
       stop(true)
       render()
     }
     sync()
+  }
+  function paintScale() {
+    $('#cadence').style.setProperty('--position', ((cfg.cadence - 70) / 130) * 100 + '%')
+  }
+  function syncListen(listen = modal.querySelector('dialog[open] #metro-listen')) {
+    if (!listen) return
+    listen.disabled = playing
+    listen.textContent = playing ? 'Lecture en cours' : preview ? 'Arrêter' : 'Écouter'
+  }
+  const preferences = {
+    summary: () =>
+      `Son ${cfg.sound} · ${cfg.gain ? 'Volume ' + cfg.volume + ' %' : 'Volume système'} · ${cfg.light ? 'Clair' : 'Sombre'}`,
+    mount(panel) {
+      panel.innerHTML = soundPanel(cfg)
+      const listen = panel.querySelector('#metro-listen')
+      syncListen(listen)
+      listen.onclick = () => (preview ? stop() : start(true))
+      const tones = panel.querySelectorAll('[data-tone]')
+      for (const tone of tones)
+        tone.onclick = () => {
+          cfg.sound = Number(tone.dataset.tone)
+          for (const button of tones) button.setAttribute('aria-pressed', String(button === tone))
+          persist()
+          if (playing || preview) start(preview)
+        }
+      panel.querySelector('[data-pref=gain]').onchange = (e) => {
+        cfg.gain = e.target.checked
+        panel.querySelector('#volume-control').hidden = !cfg.gain
+        volume()
+      }
+      panel.querySelector('#metro-volume').oninput = (e) => {
+        cfg.volume = Number(e.target.value)
+        panel.querySelector('output').textContent = cfg.volume + ' %'
+        volume()
+      }
+      panel.querySelector('[data-pref=light]').onchange = (e) => {
+        cfg.light = e.target.checked
+        root.querySelector('#metro')?.classList.toggle('day', cfg.light)
+        persist()
+      }
+      return () => {
+        if (preview) stop()
+        if (isHere()) {
+          $('#metro .sound-row span').textContent = 'Son ' + cfg.sound
+          $('#metro .sound-row small').textContent = cfg.gain ? cfg.volume + ' %' : 'Volume système'
+        }
+      }
+    },
   }
   function volume() {
     if (gain) gain.gain.setTargetAtTime(level(), audio.context().currentTime, 0.01)
@@ -185,6 +222,7 @@ export function createMetronome({ root, modal, read, save, nav, notify, audio, w
     cfg.cadence = value
     $('#cadence').value = value
     $('#cadence-value').textContent = value
+    paintScale()
     persist()
     if (playing) start()
   }
@@ -233,14 +271,9 @@ export function createMetronome({ root, modal, read, save, nav, notify, audio, w
         if (wasPlaying) start()
         return
       }
-      case 'listen':
-        return preview ? stop() : start(true)
       case 'less':
       case 'more':
         return changeCadence(nextCadence(cfg.cadence, key === 'more' ? 2 : -2))
-      case 'theme':
-        cfg.light = !cfg.light
-        break
       case 'add':
         return customTime()
       case 'remove':
@@ -250,9 +283,7 @@ export function createMetronome({ root, modal, read, save, nav, notify, audio, w
         break
       case 'double':
       case 'single':
-      case 'sound':
-        if (key === 'sound') cfg.sound = Number(param)
-        else cfg.double = key === 'double'
+        cfg.double = key === 'double'
         if (playing || preview) start(preview)
         break
     }
@@ -264,6 +295,7 @@ export function createMetronome({ root, modal, read, save, nav, notify, audio, w
   })
   return {
     open: render,
+    preferences,
     action,
     sync,
     space: () => action('toggle'),

@@ -8,7 +8,6 @@ apk = ZipFile(".local/base.apk")
 root = "assets/flutter_assets/assets/"
 for name in ["BebasNeuePro-Bold", "Inter-Regular", "Inter-SemiBold"]:
     (target / (name+".ttf")).write_bytes(apk.read(root+"fonts/"+name+".ttf"))
-(target/"icon.png").write_bytes(apk.read("res/mipmap-xxxhdpi-v4/ic_launcher.png"))
 sounds = []
 (target/"sounds").mkdir(exist_ok=True)
 for path in apk.namelist():

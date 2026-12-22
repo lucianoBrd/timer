@@ -1,4 +1,4 @@
-import { $, icon } from '../../shared/ui.js'
+import { $, icon, toggle } from '../../shared/ui.js'
 import { format } from '../../shared/time.js'
 import { breathAt, calendar, dayId, exercises, stats } from './breath.js'
 import { createPlayer } from './player.js'
@@ -22,7 +22,7 @@ const defaults = {
   inhale: 5,
   exhale: 5,
   minutes: 5,
-  theme: 0,
+  theme: 1,
   music: true,
   bells: false,
   vibrate: true,
@@ -31,6 +31,12 @@ const defaults = {
 }
 export function createCoherence({ root, modal, read, save, nav, notify, audio, wake, confirmAction }) {
   const cfg = { ...defaults, ...read('breathPrefs', {}) }
+  const lightMode = matchMedia('(prefers-color-scheme: light)')
+  function updateTheme() {
+    const page = root.querySelector('#coherence')
+    if (page) page.classList.toggle('day', cfg.theme === 0 || (cfg.theme === 2 && lightMode.matches))
+  }
+  lightMode.addEventListener('change', updateTheme)
   let entries = read('breathJournal', []),
     reminders = read('breathReminders', [])
   let session = read('breathSession', null),
@@ -121,37 +127,37 @@ export function createCoherence({ root, modal, read, save, nav, notify, audio, w
     modal.innerHTML = `<div class="breath-popup"><header><h2>${title}</h2><button class="circle" data-do="cancel" aria-label="Fermer">${icon('close')}</button></header>${body}</div>`
     if (!modal.open) modal.showModal()
   }
-  function settings() {
-    popup(
-      'Guidage',
-      `${Object.entries(options)
-        .map(
-          ([k, label]) =>
-            `<label>${label}<input type="checkbox" data-breath="${k}" ${cfg[k] ? 'checked' : ''}></label>`,
-        )
-        .join('')}
+  const preferences = {
+    summary: () =>
+      [themes[cfg.theme], cfg.music ? 'Musique' : 'Sans musique', cfg.messages && 'Messages']
+        .filter(Boolean)
+        .join(' · '),
+    mount(panel) {
+      panel.innerHTML = `<h3>Ambiance</h3><article>
       <label>Thème<select id="breath-theme">${themes.map((t, i) => `<option value="${i}" ${cfg.theme === i ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-      <p>Le soleil monte à l’inspiration et descend à l’expiration.</p>`,
-    )
-    modal.querySelectorAll('[data-breath]').forEach(
-      (el) =>
-        (el.onchange = () => {
-          const k = el.dataset.breath
-          cfg[k] = el.checked
-          save('breathPrefs', cfg)
-          if (k === 'music' && active()) cfg.music ? sound('music') : stopSound('music')
-          if (k === 'bells' && !cfg.bells) {
+      ${toggle('music', options.music, cfg.music)}</article>
+      <h3>Guidage</h3><article>${['bells', 'end', 'vibrate', 'messages'].map((k) => toggle(k, options[k], cfg[k])).join('')}</article>`
+      panel.onchange = ({ target }) => {
+        if (target.id === 'breath-theme') {
+          cfg.theme = Number(target.value)
+          updateTheme()
+        } else {
+          const key = target.dataset.pref
+          cfg[key] = target.checked
+          if (key === 'music' && active()) cfg.music ? sound('music') : stopSound('music')
+          if (key === 'bells' && !cfg.bells) {
             stopSound('in')
             stopSound('out')
           }
-          if (k === 'messages') lastSecond = -1
-        }),
-    )
-    $('#breath-theme').onchange = (e) => {
-      cfg.theme = Number(e.target.value)
-      save('breathPrefs', cfg)
-      $('#coherence').dataset.theme = cfg.theme
-    }
+          if (key === 'messages' && $('#breath-tip')) {
+            $('#breath-tip').textContent = cfg.messages
+              ? prompts[Math.floor(elapsed() / 12000) % prompts.length]
+              : ''
+          }
+        }
+        save('breathPrefs', cfg)
+      }
+    },
   }
   function config() {
     popup(
@@ -206,7 +212,7 @@ export function createCoherence({ root, modal, read, save, nav, notify, audio, w
     if (window.Notification?.permission === 'granted' && navigator.serviceWorker) {
       navigator.serviceWorker.ready
         .then((reg) =>
-          reg.showNotification('TimerPlus', { body: text, tag: 'coherence', icon: './icon.png' }),
+          reg.showNotification('Timer', { body: text, tag: 'coherence', icon: './timer-192.png' }),
         )
         .catch(() => {})
     }
@@ -216,11 +222,13 @@ export function createCoherence({ root, modal, read, save, nav, notify, audio, w
     const scroll =
       view === 'main' && !session ? $('#coherence .breath-config')?.parentElement.scrollTop : 0
     cancelAnimationFrame(frame)
-    root.innerHTML = `<section class="single" id="coherence" data-theme="${cfg.theme}">
+    root.innerHTML = `<section class="single activity" id="coherence">
       ${view === 'journal' ? journal(entries, month, selected) : view === 'alarms' ? alarms(reminders) : main(cfg, session, active())}${nav()}</section>`
+    updateTheme()
     if (scroll) $('#coherence .scroll').scrollTop = scroll
     for (const [key, label] of Object.entries({
-      settings: 'Réglages de guidage',
+      reminders: 'Rappels',
+      journal: 'Journal',
       home: 'Retour',
       prev: 'Mois précédent',
       next: 'Mois suivant',
@@ -308,9 +316,6 @@ export function createCoherence({ root, modal, read, save, nav, notify, audio, w
         break
       case 'config':
         return config()
-      case 'settings':
-      case 'guidance':
-        return settings()
       case 'toggle':
         if (view !== 'main') return
         if (!active()) return start()
@@ -342,6 +347,7 @@ export function createCoherence({ root, modal, read, save, nav, notify, audio, w
   return {
     active,
     action,
+    preferences,
     keepOnReselect: true,
     space: () => action('toggle'),
     open: () => {

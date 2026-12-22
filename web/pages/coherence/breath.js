@@ -55,7 +55,7 @@ export function stats(entries, now = Date.now()) {
 
 export function calendar(times, now = new Date()) {
   const stamp = now.toISOString().replaceAll(/[-:]/g, '').slice(0, 15) + 'Z'
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TimerPlus//Coherence//FR']
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Timer//Coherence//FR']
   const pad = (n) => String(n).padStart(2, '0')
   for (const time of times) {
     const date = new Date(now)
@@ -72,12 +72,13 @@ export function calendar(times, now = new Date()) {
       '00'
     lines.push(
       'BEGIN:VEVENT',
+      // Keep the UID stable for reminders already imported into calendars.
       'UID:coherence-' + pad(hour) + pad(min) + '@timerplus.local',
       'DTSTAMP:' + stamp,
       'DTSTART:' + start,
       'DURATION:PT5M',
       'RRULE:FREQ=DAILY',
-      'SUMMARY:Pause respiration - TimerPlus',
+      'SUMMARY:Pause respiration - Timer',
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
       'DESCRIPTION:Pause respiration',

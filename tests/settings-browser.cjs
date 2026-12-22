@@ -1,0 +1,111 @@
+const assert = require('node:assert/strict')
+const { chromium } = require('playwright-core')
+require('node:fs').mkdirSync('.local', { recursive: true })
+;(async () => {
+  const browser = await chromium.launch({ channel: 'chrome', headless: true })
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+    const errors = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    page.setDefaultTimeout(5000)
+    const click = (key) =>
+      page
+        .locator('[data-do="' + key + '"]:visible')
+        .first()
+        .click()
+    const panel = (id) => click('settings:' + id)
+    const close = async () => {
+      await page.keyboard.press('Escape')
+      await page.waitForSelector('dialog', { state: 'hidden' })
+    }
+    const snap = (name) => page.screenshot({ path: '.local/' + name + '.png', animations: 'disabled' })
+    const fits = async () => {
+      const bad = await page.evaluate(() =>
+        Array.from(document.querySelectorAll('html,.scroll,dialog[open],nav,.panel-content'))
+          .filter((el) => el.scrollWidth > el.clientWidth + 1)
+          .map((el) => el.outerHTML.slice(0, 70)),
+      )
+      assert.deepEqual(bad, [])
+    }
+    await page.goto(process.argv[2] || 'http://127.0.0.1:4280/')
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
+    await page.context().setOffline(true)
+    await click('settings')
+    await page.evaluate(() => document.fonts.ready)
+    await snap('settings')
+    assert.equal(await page.locator('.preference-row').count(), 4)
+    await page.uncheck('[data-pref=awake]')
+    await panel('timers')
+    await page.fill('[data-pref=volume]', '35')
+    await page.check('[data-pref=voice]')
+    await snap('timers-panel')
+    await close()
+    await page.waitForSelector('.preference-row:has-text("35 %")')
+    await panel('metro')
+    await page.click('[data-tone="4"]')
+    await page.check('[data-pref=gain]')
+    await page.fill('#metro-volume', '60')
+    await snap('metro-panel')
+    await close()
+    await panel('coherence')
+    await page.uncheck('[data-pref=music]')
+    await snap('coherence-panel')
+    await close()
+    await panel('pace')
+    await page.selectOption('#default-split', '1000')
+    await close()
+    await page.reload()
+    await panel('timers')
+    assert.equal(await page.inputValue('[data-pref=volume]'), '35')
+    assert.ok(await page.isChecked('[data-pref=voice]'))
+    await close()
+    await click('metro')
+    assert.match(await page.textContent('.sound-row'), /Son 4.*60 %/)
+    await click('metro:toggle')
+    await panel('metro')
+    assert.ok(await page.isDisabled('#metro-listen'))
+    await close()
+    assert.equal(await page.textContent('#metro-toggle'), 'Pause')
+    await click('metro:stop')
+    await click('coherence')
+    await click('coherence:toggle')
+    await panel('coherence')
+    assert.equal(await page.isChecked('[data-pref=music]'), false)
+    await page.uncheck('[data-pref=messages]')
+    await close()
+    assert.equal(await page.textContent('#breath-tip'), '')
+    assert.equal(await page.textContent('[data-do="coherence:toggle"]'), 'Pause')
+    await click('pace')
+    assert.equal(await page.inputValue('[name=split]'), '1000')
+    await page.fill('[name=meters]', '5000')
+    await page.fill('[name=minutes]', '25')
+    await panel('pace')
+    await page.selectOption('#default-split', '200')
+    await close()
+    assert.equal(await page.textContent('#pace-split'), '05:00')
+    await page.click('#pace-clear')
+    assert.equal(await page.inputValue('[name=split]'), '200')
+    await click('settings')
+    assert.equal(await page.isChecked('[data-pref=awake]'), false)
+    for (const [width, height] of [
+      [320, 568],
+      [1280, 800],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await snap('settings-' + width)
+      for (const id of ['timers', 'metro', 'coherence', 'pace']) {
+        await panel(id)
+        await fits()
+        await close()
+      }
+      for (const key of ['metro', 'coherence', 'pace', 'settings']) {
+        await click(key)
+        await fits()
+      }
+    }
+    assert.deepEqual(errors, [])
+    console.log('Réglages hors ligne OK · panneaux partagés, persistance, séances et écrans étroits')
+  } finally {
+    await browser.close()
+  }
+})()

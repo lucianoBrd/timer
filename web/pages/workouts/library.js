@@ -1,4 +1,4 @@
-import { $, esc, header, btn, circle, icon } from '../../shared/ui.js'
+import { $, esc, header, btn, circle, icon, settingsButton } from '../../shared/ui.js'
 import { format } from '../../shared/time.js'
 import { colors, isStopwatch } from './config.js'
 import { plan } from './clock.js'
@@ -49,7 +49,7 @@ export function createLibrary({ root, nav, workouts, read, save, notify, confirm
   function renderList() {
     screen = 'list'
     root.innerHTML = `<div class="shell"><section class="library">
-    ${header(tab === 'models' ? 'Modèles' : 'Mes minuteurs', '', circle('search', 'Rechercher', 'search'))}
+    ${header(tab === 'models' ? 'Modèles' : 'Mes minuteurs', circle('search', 'Rechercher', 'search'), settingsButton('timers', 'Minuteurs'))}
     <input type="search" id="search" placeholder="Rechercher une séance" aria-label="Rechercher une séance" ${filter ? '' : 'hidden'} value="${esc(filter)}">
     <div id="cards">${cards()}</div>
     ${btn('new', 'Nouveau minuteur', icon('plus'), 'fab circle')}${nav(tab)}</section>

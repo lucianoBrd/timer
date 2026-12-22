@@ -340,3 +340,121 @@ nav button {
     letter-spacing: -0.04em;
   }
 }
+
+/* Shared layout for the activity screens */
+.activity {
+  --surface: var(--paper);
+  --raised: #373737;
+  --line: #ffffff17;
+  --ink: #f8f8f8;
+  --quiet: #bdbdbd;
+  --accent: var(--lime);
+  --blue: #69b4ff;
+  color: var(--ink);
+}
+.activity.day {
+  color-scheme: light;
+  background: #f3f5ef;
+  --surface: white;
+  --raised: #e2e6dd;
+  --line: #0002;
+  --ink: #171915;
+  --quiet: #51594d;
+  --accent: #386800;
+  --blue: #1164aa;
+}
+.activity.day nav {
+  background: #252525;
+  color: white;
+}
+.activity .circle,
+.activity select {
+  background: var(--raised);
+}
+.activity article,
+.activity label {
+  background: var(--surface);
+}
+.activity small,
+.activity h3 {
+  color: var(--quiet);
+}
+.activity .scroll {
+  padding-bottom: 4px;
+}
+.activity h3 {
+  margin: 18px 10px 9px;
+}
+.activity .scroll > h3:first-child,
+.activity form > h3:first-child {
+  margin-top: 6px;
+}
+.activity footer {
+  padding: 12px 2px;
+}
+.activity footer .primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.choices {
+  display: flex;
+  gap: 6px;
+}
+.choices button {
+  flex: 1;
+  background: var(--surface);
+  padding: 10px 2px;
+  min-height: 42px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.choices [aria-pressed='true'] {
+  background: var(--lime);
+  color: #141414;
+}
+.metrics {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  text-align: center;
+  background: var(--surface);
+  padding-block: 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.metrics > * + * {
+  border-left: 1px solid var(--line);
+}
+.metrics strong {
+  display: block;
+  font-size: 36px;
+  color: var(--ink);
+  margin-top: 4px;
+}
+@media (max-width: 360px) {
+  .activity {
+    padding-inline: 9px;
+  }
+  .choices button,
+  .metrics {
+    font-size: 12px;
+  }
+}
+@media (max-height: 740px) {
+  .activity header {
+    min-height: 56px;
+    padding-block: 6px;
+  }
+  .activity footer {
+    padding-block: 6px;
+  }
+  .activity footer .primary {
+    padding: 10px;
+  }
+  .activity h3 {
+    margin-block: 12px 6px;
+  }
+}
