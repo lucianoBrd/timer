@@ -6,7 +6,7 @@ Version personnelle en français de TimerPlus Android 2.0.8 avec les onglets Mé
 
 Avec Node 24, double-cliquer sur **TimerPlus.cmd** sous Windows, ou exécuter `npm start` (PowerShell accepte `npm.cmd start`). Ouvrir [TimerPlus](http://127.0.0.1:4280/) puis vérifier la mention « Disponible hors connexion » dans Réglages. Choisir « Installer TimerPlus » dans le menu de Chrome ou Edge. Conserver cette adresse et ce profil pour retrouver les données.
 
-Le serveur écoute uniquement sur cet ordinateur. Fermer sa fenêtre ou utiliser Ctrl+C pour l’arrêter. Pour une autre machine, servir le contenu de `dist/` en HTTPS. Une ouverture en file:// ne permet pas l’installation. Aucune publication externe n’a été effectuée.
+Le serveur écoute uniquement sur cet ordinateur. Fermer sa fenêtre ou utiliser Ctrl+C pour l’arrêter. Une ouverture en file:// ne permet pas l’installation. La [version GitHub Pages](https://lucianobrd.github.io/timer/) est publiée par `.github/workflows/pages.yml` sur les envois vers `main`. Les sauvegardes du navigateur sont distinctes pour le site publié et la version locale.
 
 ## Utilisation
 
@@ -35,12 +35,58 @@ Le métronome continue dans les autres onglets de TimerPlus. Pendant une séance
 5. **Journal** affiche les durées, les respirations estimées à partir des intervalles, les séries de jours et le calendrier. Toucher une séance pour corriger sa durée ou la supprimer. **Exporter** génère un CSV avec les dates en UTC. Les données restent dans ce navigateur.
 6. **Rappels** permet de définir plusieurs horaires quotidiens. Les rappels web dépendent de l’exécution de la page et des autorisations du navigateur. Pour les recevoir après fermeture, importer le fichier .ics dans son calendrier. Les changements effectués ensuite dans la PWA ne modifient pas les événements déjà importés.
 
+## Allure
+
+Sélectionner **10 km**, **Semi-marathon** ou **Marathon**, ou saisir une distance en mètres. Indiquer un chrono en heures, minutes et secondes. Les secondes acceptent les décimales avec une virgule ou un point. Le résultat se met à jour dès la saisie.
+
+Le calcul suit les conventions du [calculateur RunMotion](https://run-motion.com/calcul-vitesse-moyenne-allure/). Le semi-marathon utilise 21 097 m. L’allure en min/km utilise la vitesse exacte et le temps de passage utilise la vitesse affichée à deux décimales. Les deux durées sont tronquées à la seconde. La distance de passage est modifiable et vaut 400 m initialement. Le bouton fléché réinitialise les valeurs enregistrées localement.
+
+## Architecture
+
+TimerPlus utilise des modules JavaScript natifs et adapte [Feature-Sliced Design](https://fsd.how/docs/get-started/overview/) à la taille de la PWA. Les six onglets s’appuient sur cinq modules. **Minuteurs** et **Modèles** partagent le même éditeur et le même moteur de séance.
+
+| Dossier | Responsabilité | Imports autorisés |
+| --- | --- | --- |
+| [web/app](web/app/main.js) | Démarrage, navigation, coordination entre onglets et cache hors ligne | `app`, `shared` et les `index.js` des pages |
+| [web/pages](web/pages) | État, calculs, affichage et commandes de chaque fonctionnalité | La page elle-même et `shared` |
+| [web/shared](web/shared) | Audio, stockage, veille et composants d’interface communs | `shared` |
+
+Par exemple, pour modifier une formule d’allure, intervenir dans [model.js](web/pages/pace/model.js) et [ses tests](tests/pace.test.js). Pour modifier la saisie ou le rendu, ouvrir [index.js](web/pages/pace/index.js). Le stockage commun conserve le préfixe `tp2.` des installations existantes.
+
+### Ajouter un onglet
+
+1. Créer `web/pages/demo/index.js` avec une fonction qui reçoit les services nécessaires. La navigation appelle `open` à l’affichage et transmet les commandes des boutons à `action`.
+
+   ```js
+   export function createDemo({ root, nav, notify }) {
+     return {
+       open() {
+         root.innerHTML = `<section class="single"><header>Démo</header>
+           <div class="scroll"><button data-do="hello">Tester</button></div>${nav()}</section>`
+       },
+       action(command) {
+         if (command === 'hello') notify('Bonjour')
+       },
+     }
+   }
+   ```
+
+2. Dans [main.js](web/app/main.js), importer `createDemo` depuis `../pages/demo/index.js` et ajouter `{ id: 'demo', title: 'Démo', symbol: 'heart', page: createDemo(shared) }` à `tabs`. Réserver les identifiants d’onglets à la navigation. La commande `metro:toggle` montre comment piloter un autre onglet depuis `app`.
+3. Si nécessaire, ajouter `leave()` pour suspendre une activité quand on quitte la page et `active()` pour signaler un besoin de maintien de l’écran allumé. Lier les styles propres à la page dans [web/index.html](web/index.html). Le build inclut automatiquement les fichiers de `web/` dans le cache.
+4. Ajouter les tests de calcul dans `tests/*.test.js` et les parcours Chrome dans `tests/*.cjs`. Enregistrer tout nouveau parcours dans [tools/test-browser.js](tools/test-browser.js).
+
 ## Développement
 
-- `npm test` exécute les 51 tests du catalogue, des minuteurs, du métronome et de la respiration.
+Avec Node 24 et Chrome installés, exécuter `npm ci --ignore-scripts` une fois pour installer les outils de développement, puis `npm run check`. Sous PowerShell, utiliser `npm.cmd` si nécessaire.
+
+- `npm run check` vérifie le formatage, exécute les tests, construit la PWA et lance les quatre parcours Chrome.
+- `npm run format` applique Prettier au JavaScript et au CSS.
+- `npm test` vérifie les calculs, les données, la navigation et les [règles d’import](tests/architecture.test.js).
+- `node tests/pace-browser.cjs https://lucianobrd.github.io/timer/` vérifie le calculateur publié et son cache dans un profil Chrome temporaire. Sans URL, ce test utilise le serveur local.
 - `npm run build` recrée `dist/` avec un cache versionné. Fermer les onglets précédents pour activer une nouvelle version.
-- `node tests/browser.cjs` utilise Chrome et playwright-core avec un profil temporaire. Démarrer le serveur avant ce test. Installer playwright-core séparément pour reproduire ce contrôle si nécessaire. Les captures restent dans `.local/`.
-- `node tests/metro-browser.cjs` vérifie également le métronome hors ligne avec Chrome et playwright-core.
-- `node tests/coherence-browser.cjs` contrôle les séances, le journal, les rappels et le décodage audio en mode hors ligne.
-- [Analyse et limites](ANALYSE.md). Les médias et modèles de TimerPlus, Running Metronome et Coherence appartiennent à leurs titulaires. Vérifier les droits de diffusion avant tout partage.
+- `npm run test:browser` sert le dernier build sous `/timer/` sur un port local temporaire. Il teste les minuteurs, le métronome, la cohérence et l’allure, y compris hors connexion. Les captures restent dans `.local/`.
+
+Le [workflow GitHub Pages](.github/workflows/pages.yml) lance les mêmes contrôles pour les demandes de fusion vers `main`. Il déploie après leur réussite lors d’un envoi vers `main` ou d’un déclenchement manuel.
+
+[Analyse et limites](ANALYSE.md). Les médias et modèles de TimerPlus, Running Metronome et Coherence appartiennent à leurs titulaires. Vérifier les droits de diffusion avant tout partage.
 

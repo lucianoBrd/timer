@@ -1,4 +1,12 @@
-# TimerPlus, Running Metronome et Coherence • BlueStacks Pie64
+# TimerPlus, Métronome, Cohérence et Allure
+
+## Allure • RunMotion
+
+Les deux scripts du [calculateur public](https://run-motion.com/calcul-vitesse-moyenne-allure/) ont été isolés du reste de la page pour analyse statique avec REA. La commande `analyze-javascript-application` a produit la preuve `ev_2c9e678b92e4404176271c1a7c252b6ef3224101e6daf2aa6b6ae2d55fcdcb0d`.
+
+La ressource est du JavaScript. Ghidra a servi uniquement à repérer des chaînes dans les octets du script avec `tools/PaceMarkers.java`, sans désassemblage. L’empreinte SHA-256 est `69bf1279611ab8789b895f90c113c471ff585c8103fa8eaf08a8f5c914732aaf`. Les décalages hexadécimaux 0x0a et 0x5ad repèrent les deux fonctions et 0x497 le formatage de la vitesse.
+
+Le calcul local a été comparé au script de référence isolé dans Chrome hors connexion sur 168 combinaisons de six distances, sept chronos et quatre passages. Les trois résultats coïncident pour chaque cas. Le test `tests/pace-browser.cjs` vérifie séparément la version déployée sur GitHub Pages et son rechargement hors réseau. Les sources de référence restent dans `.local/`, hors du site.
 
 ## Coherence 4.216.1730 (42161730)
 

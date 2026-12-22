@@ -1,10 +1,18 @@
 {
-  "name":"timerplus-local",
-  "private":true,
-  "type":"module",
-  "scripts":{
-    "test":"node --test tests/*.test.js",
-    "build":"node tools/build.js",
-    "start":"npm run build && node tools/server.js"
+  "name": "timerplus-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tools/test-browser.js",
+    "format": "prettier --write \"web/**/*.js\" \"web/**/*.css\" tools/*.js tests/*.js tests/*.cjs",
+    "format:check": "prettier --check \"web/**/*.js\" \"web/**/*.css\" tools/*.js tests/*.js tests/*.cjs",
+    "check": "npm run format:check && npm test && npm run build && npm run test:browser",
+    "build": "node tools/build.js",
+    "start": "npm run build && node tools/server.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2",
+    "prettier": "3.6.2"
   }
 }
