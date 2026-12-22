@@ -12,7 +12,19 @@ const initial = {
   gain: false,
   light: false,
 }
-export function createMetronome({ root, modal, read, save, nav, notify, audio, wake, onPlayback }) {
+export function createMetronome({
+  root,
+  modal,
+  read,
+  save,
+  nav,
+  notify,
+  audio,
+  wake,
+  prefs,
+  onPlayback,
+}) {
+  let hasMediaControls = false
   const cfg = { ...initial, ...read('metronome', {}) }
   let offset = read('metroTime', 0)
   let playing = false,
@@ -123,7 +135,18 @@ export function createMetronome({ root, modal, read, save, nav, notify, audio, w
   }
   function sync() {
     wake()
-    updateMediaSession({ playing, offset, cadence: cfg.cadence, start, stop })
+    // Leave headset and lock-screen controls to the music player while mixing.
+    const takeControls = !prefs.mixMusic && (playing || offset > 0)
+    if (takeControls || hasMediaControls) {
+      updateMediaSession({
+        playing: takeControls && playing,
+        offset: takeControls ? offset : 0,
+        cadence: cfg.cadence,
+        start,
+        stop,
+      })
+      hasMediaControls = takeControls
+    }
     onPlayback({ playing, offset, cadence: cfg.cadence })
     syncListen()
     if (!isHere()) return

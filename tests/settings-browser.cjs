@@ -27,6 +27,35 @@ require('node:fs').mkdirSync('.local', { recursive: true })
       )
       assert.deepEqual(bad, [])
     }
+    // Simulate the session API only. Chrome still decodes and plays real cues.
+    await page.addInitScript(() => {
+      // Wait for the preview to finish before changing the audio policy.
+      const start = AudioBufferSourceNode.prototype.start
+      AudioBufferSourceNode.prototype.start = function (...args) {
+        this.addEventListener(
+          'ended',
+          () => {
+            window.cueEnded = true
+          },
+          { once: true },
+        )
+        return start.apply(this, args)
+      }
+      const changes = []
+      let type = 'auto'
+      Object.defineProperty(navigator, 'audioSession', {
+        value: {
+          changes,
+          get type() {
+            return type
+          },
+          set type(value) {
+            type = value
+            changes.push(value)
+          },
+        },
+      })
+    })
     await page.goto(process.argv[2] || 'http://127.0.0.1:4280/')
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
     await page.context().setOffline(true)
@@ -34,13 +63,30 @@ require('node:fs').mkdirSync('.local', { recursive: true })
     await page.evaluate(() => document.fonts.ready)
     await snap('settings')
     assert.equal(await page.locator('.preference-row').count(), 4)
+    const mix = page.locator('[data-pref=mixMusic]')
+    assert.ok(await mix.isChecked())
     await page.uncheck('[data-pref=awake]')
     await panel('timers')
+    assert.deepEqual(await page.evaluate(() => navigator.audioSession.changes), ['ambient'])
+    await page.click('.listen')
     await page.fill('[data-pref=volume]', '35')
     await page.check('[data-pref=voice]')
     await snap('timers-panel')
     await close()
     await page.waitForSelector('.preference-row:has-text("35 %")')
+    await page.waitForFunction(() => window.cueEnded)
+    assert.deepEqual(await page.evaluate(() => navigator.audioSession.changes), ['ambient'])
+    await mix.uncheck()
+    await panel('timers')
+    await page.click('.listen')
+    await page.waitForFunction(() => navigator.audioSession.changes.length >= 4)
+    assert.deepEqual(await page.evaluate(() => navigator.audioSession.changes), [
+      'ambient',
+      'auto',
+      'playback',
+      'auto',
+    ])
+    await close()
     await panel('metro')
     await page.click('[data-tone="4"]')
     await page.check('[data-pref=gain]')
@@ -58,10 +104,35 @@ require('node:fs').mkdirSync('.local', { recursive: true })
     await panel('timers')
     assert.equal(await page.inputValue('[data-pref=volume]'), '35')
     assert.ok(await page.isChecked('[data-pref=voice]'))
+    await page.uncheck('[data-pref=voice]')
     await close()
+    await click('select:essentials.tabata')
+    await click('start')
+    const mode = () => page.evaluate(() => navigator.audioSession.type)
+    assert.equal(await mode(), 'playback')
+    await click('volume')
+    assert.equal(await mode(), 'auto')
+    await click('volume')
+    assert.equal(await mode(), 'playback')
+    await click('pause')
+    await page.waitForFunction(() => navigator.audioSession.type === 'auto')
+    await click('pause')
+    assert.equal(await mode(), 'playback')
+    await click('exit')
+    await page.click('#yes')
+    assert.equal(await mode(), 'auto')
+    await click('back')
     await click('metro')
     assert.match(await page.textContent('.sound-row'), /Son 4.*60 %/)
     await click('metro:toggle')
+    const mediaTitle = () => page.evaluate(() => navigator.mediaSession.metadata?.title)
+    assert.match(await mediaTitle(), /Métronome/)
+    await click('settings')
+    assert.equal(await mix.isChecked(), false)
+    await mix.check()
+    assert.equal(await mode(), 'ambient')
+    assert.equal(await mediaTitle(), undefined)
+    await click('metro')
     await panel('metro')
     assert.ok(await page.isDisabled('#metro-listen'))
     await close()
@@ -87,6 +158,18 @@ require('node:fs').mkdirSync('.local', { recursive: true })
     assert.equal(await page.inputValue('[name=split]'), '200')
     await click('settings')
     assert.equal(await page.isChecked('[data-pref=awake]'), false)
+    await page.reload()
+    await click('select:essentials.tabata')
+    await click('start')
+    assert.equal(await mode(), 'ambient')
+    await click('next')
+    await click('pause')
+    await click('exit')
+    await page.click('#yes')
+    await click('back')
+    await click('settings')
+    assert.ok(await mix.isChecked())
+    assert.deepEqual(await page.evaluate(() => navigator.audioSession.changes), ['ambient'])
     for (const [width, height] of [
       [320, 568],
       [1280, 800],

@@ -32,12 +32,15 @@ async function start() {
     countdown: true,
     awake: true,
   })
+  // Keep the previous explicit choice to hear timers through the silent switch.
+  prefs.mixMusic ??= prefs.mediaPlayback !== true
   const audio = createAudio()
   const offline = registerOffline(notify)
   const response = await fetch('./catalog.json')
   if (!response.ok) throw new Error('Catalogue indisponible')
   const { workouts, sounds } = await response.json()
   const signals = createSignals({ audio, sounds, prefs, notify })
+  signals.syncPlayback()
   const wake = createWakeLock(() => prefs.awake && pages.some((page) => page.active?.()))
   const shared = {
     root,
@@ -49,7 +52,7 @@ async function start() {
     wake,
     nav: (id) => navigation.nav(id),
   }
-  const metronome = createMetronome({ ...shared, onPlayback: updateMetronomeShortcut })
+  const metronome = createMetronome({ ...shared, prefs, onPlayback: updateMetronomeShortcut })
   const timers = createWorkouts({
     ...shared,
     workouts,
@@ -76,7 +79,16 @@ async function start() {
     {
       id: 'settings',
       title: 'Réglages',
-      page: createSettings({ ...shared, prefs, panels, offline }),
+      page: createSettings({
+        ...shared,
+        prefs,
+        panels,
+        offline,
+        onMixChange() {
+          signals.syncPlayback()
+          metronome.sync()
+        },
+      }),
     },
   ]
   const pages = [...new Set(tabs.map((tab) => tab.page))]

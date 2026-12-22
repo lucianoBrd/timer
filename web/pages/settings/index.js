@@ -1,11 +1,32 @@
 import { header, icon, circle, toggle, esc } from '../../shared/ui.js'
 
-export function createSettings({ root, modal, nav, prefs, panels, save, wake, offline }) {
+export function createSettings({
+  root,
+  modal,
+  nav,
+  prefs,
+  panels,
+  save,
+  wake,
+  offline,
+  audio,
+  onMixChange,
+}) {
+  function mixHint() {
+    if (!audio.supportsPlayback)
+      return prefs.mixMusic
+        ? 'Les commandes restent libres pour votre lecteur. Le mixage dépend du navigateur.'
+        : 'Le métronome peut utiliser les commandes du lecteur.'
+    return prefs.mixMusic
+      ? 'Sur iPhone, désactivez le mode silencieux pour entendre les bips.'
+      : 'Timer privilégie les bips en mode silencieux. La musique peut se couper.'
+  }
   function open() {
     root.innerHTML = `<section class="single activity" id="settings">${header('Réglages')}
       <div class="scroll">
         <h3>Général</h3>
-        <article>${toggle('awake', '<span>Garder l’écran allumé<small>Pendant les séances</small></span>', prefs.awake)}</article>
+        <article>${toggle('awake', '<span>Garder l’écran allumé<small>Pendant les séances</small></span>', prefs.awake)}
+        ${toggle('mixMusic', `<span>Garder ma musique<small id="mix-hint">${mixHint()}</small></span>`, prefs.mixMusic)}</article>
         <h3>Par activité</h3>
         ${panels
           .map(
@@ -29,6 +50,12 @@ export function createSettings({ root, modal, nav, prefs, panels, save, wake, of
       prefs.awake = event.target.checked
       save('options', prefs)
       wake()
+    }
+    root.querySelector('[data-pref="mixMusic"]').onchange = (event) => {
+      prefs.mixMusic = event.target.checked
+      save('options', prefs)
+      onMixChange()
+      root.querySelector('#mix-hint').textContent = mixHint()
     }
   }
 

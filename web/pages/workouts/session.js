@@ -9,6 +9,7 @@ export function createSession({
   prefs,
   play,
   signal,
+  setTimerActive,
   save,
   notify,
   wake,
@@ -52,6 +53,7 @@ export function createSession({
     save('active', run)
     wake()
     const paused = run.since === null
+    setTimerActive(!paused)
     $('#pause').innerHTML = icon(paused ? 'play' : 'pause')
     $('#pause').setAttribute('aria-label', paused ? 'Reprendre' : 'Pause')
     $('[data-do="volume"]').classList.toggle('muted', !prefs.volume)
@@ -68,6 +70,7 @@ export function createSession({
       signal('Séance terminée', 'boxingBell')
       notify('Séance terminée !')
     }
+    setTimerActive(false)
     onFinish(current)
   }
   function tick() {

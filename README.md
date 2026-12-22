@@ -22,11 +22,19 @@ Le serveur écoute uniquement sur cet ordinateur. Fermer sa fenêtre ou utiliser
 
 L’onglet **Réglages** regroupe les préférences et affiche un résumé pour chaque activité. Le bouton à curseurs en haut à droite ouvre le même panneau depuis l’activité en cours. Les modifications sont enregistrées immédiatement sur l’appareil. Fermer le panneau avec la croix ou Échap.
 
-- **Général** permet de garder l’écran allumé pendant les séances. Cette option dépend du navigateur.
+- **Général** permet de garder l’écran allumé pendant les séances et de choisir si Timer doit se mélanger à la musique d’une autre application.
 - **Minuteurs** regroupe le volume des signaux, le décompte, les annonces vocales et les vibrations. Les listes **Modèles** et **Minuteurs** partagent ces préférences.
 - **Métronome** regroupe le son, le volume indépendant et le thème clair.
 - **Cohérence** regroupe la musique, le guidage et les modes Jour, Nuit et Auto. Nuit est le choix initial pour les nouvelles installations. Le choix précédent reste enregistré.
 - **Allure** permet de choisir la distance de passage par défaut. Elle s’applique au prochain calcul réinitialisé et préserve le calcul en cours.
+
+### Écouter de la musique pendant une séance
+
+Lancer la musique dans son lecteur, puis ouvrir **Réglages → Général → Garder ma musique**. Cette option est activée par défaut, sauf si le son en mode silencieux a été explicitement choisi auparavant. Timer demande au navigateur de mélanger les sons et laisse les commandes multimédias au lecteur. Le résultat dépend du téléphone et du navigateur.
+
+Sur iPhone, le [mixage respecte le mode silencieux](https://bugs.webkit.org/show_bug.cgi?id=252746#c3). Pour entendre les deux, désactiver le mode silencieux, monter le volume multimédia et essayer **Réglages → Minuteurs → Écouter le signal** pendant la musique. Si la voix perturbe la lecture, désactiver les annonces vocales. Pour la respiration, la musique d’ambiance se coupe séparément dans **Réglages → Cohérence**. Garder Timer au premier plan.
+
+Pour entendre le minuteur en mode silencieux, désactiver **Garder ma musique**. Quand le navigateur le permet, [depuis iOS 17 dans WebKit](https://bugs.webkit.org/show_bug.cgi?id=237322#c6), Timer demande alors la lecture multimédia pendant les séances de minuteur et les essais sonores. Ce mode [peut interrompre la musique](https://developer.mozilla.org/en-US/docs/Web/API/AudioSession/type).
 
 ## Métronome de course
 
