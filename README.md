@@ -2,7 +2,9 @@
 
 ![Logo de Timer](web/favicon.png)
 
-Version personnelle en français de TimerPlus Android 2.0.8 avec les onglets Métronome et Cohérence inspirés de Running Metronome 1.5.4 et Coherence 4.216.1730 (with REA et Ghidra). L’application fonctionne sans serveur distant et sans dépendance npm à installer.
+Timer est une version personnelle en français de TimerPlus Android 2.0.8. Elle réunit les minuteurs, le [Métronome](#métronome-de-course), les exercices de [Cohérence](#cohérence) et le calculateur d’[Allure](#allure). L’application fonctionne sans serveur distant et sans dépendance npm à installer.
+
+Les onglets Métronome et Cohérence s’inspirent de Running Metronome 1.5.4 et Coherence 4.216.1730, étudiés avec REA et Ghidra. L’onglet Allure reprend les conventions de calcul de [RunMotion](https://run-motion.com/calcul-vitesse-moyenne-allure/).
 
 ## Ouvrir et installer
 
@@ -61,15 +63,23 @@ Le métronome continue dans les autres onglets de Timer. Pendant une séance, le
 1. Choisir un exercice. Les deux valeurs indiquent les secondes d’inspiration puis d’expiration. Le réglage initial est **5 s / 5 s pendant 5 min**.
 2. Choisir une durée rapide ou toucher le crayon pour régler la durée de 1 à 600 minutes et les deux phases de 1 à 999 secondes au dixième près.
 3. Toucher **Commencer**. Le soleil monte à l’inspiration et descend à l’expiration. Les réglages en haut à droite permettent de modifier la musique, les sons des phases, le carillon final, les vibrations, les messages et le thème. Ils restent accessibles pendant la séance.
-4. Quitter l’onglet suspend la respiration. Le métronome reste indépendant. **Finir** permet de conserver la durée déjà effectuée ou d’abandonner. Une séance complète rejoint automatiquement le journal.
-5. Le bouton **Journal** en forme de carnet affiche les durées, les respirations estimées à partir des intervalles, les séries de jours et le calendrier. Toucher une séance pour corriger sa durée ou la supprimer. **Exporter** génère un CSV avec les dates en UTC. Les données restent dans ce navigateur.
-6. La cloche **Rappels** permet de définir plusieurs horaires quotidiens. Les rappels web dépendent de l’exécution de la page et des autorisations du navigateur. Pour les recevoir après fermeture, importer le fichier .ics dans son calendrier. Les changements effectués ensuite dans la PWA ne modifient pas les événements déjà importés.
+4. Quitter l’onglet suspend la respiration. Le métronome reste indépendant. Pour arrêter la séance avant la fin, toucher **Finir** puis **Confirmer**. À la fin de la séance, Timer revient au choix des exercices sans enregistrer d’historique.
+5. La cloche **Rappels** permet de définir plusieurs horaires quotidiens. Les rappels web dépendent de l’exécution de la page et des autorisations du navigateur. Pour les recevoir après fermeture, importer le fichier .ics dans son calendrier. Les changements effectués ensuite dans la PWA ne modifient pas les événements déjà importés.
 
 ## Allure
 
-Sélectionner **10 km**, **Semi-marathon** ou **Marathon**, ou saisir une distance en mètres. Indiquer un chrono en heures, minutes et secondes. Les secondes acceptent les décimales avec une virgule ou un point. Le résultat se met à jour dès la saisie.
+L’onglet **Allure** calcule la vitesse moyenne, le temps par kilomètre et le temps de passage à partir d’une distance et d’un chrono.
 
-Le calcul suit les conventions du [calculateur RunMotion](https://run-motion.com/calcul-vitesse-moyenne-allure/). Le semi-marathon utilise 21 097 m. L’allure en min/km utilise la vitesse exacte et le temps de passage utilise la vitesse affichée à deux décimales. Les deux durées sont tronquées à la seconde. La distance de passage est modifiable et vaut 400 m initialement. Le bouton fléché réinitialise les valeurs enregistrées localement.
+1. Choisir **10 km**, **Semi-marathon** (21 097 m) ou **Marathon** (42 195 m), ou saisir une autre distance en mètres.
+2. Saisir le **Chrono** en heures, minutes et secondes. Les champs laissés vides valent zéro. Les secondes acceptent les décimales avec une virgule ou un point.
+3. Lire la **Vitesse moyenne** en km/h et l’**Allure** en min/km. Les résultats se mettent à jour pendant la saisie. Toucher **Calculer** pour afficher le temps de passage ou revenir au premier champ à corriger.
+4. Modifier la **Distance de passage** pour connaître le temps nécessaire à cette allure sur une portion de la course. La valeur initiale est de 400 m.
+
+Par exemple, pour **10 km en 50 min**, Timer affiche **12,00 km/h** et **5:00 min/km**. À cette allure, un tour de piste de **400 m** prend **2 min**.
+
+Timer conserve la dernière saisie sur l’appareil. La flèche circulaire en haut à gauche efface le calcul et rétablit la distance de passage choisie dans **Réglages → Allure**.
+
+Pour le calcul de l’allure, Timer utilise la vitesse exacte. Pour le temps de passage, il utilise la vitesse affichée, arrondie à deux décimales. Les deux durées sont tronquées à la seconde.
 
 ## Identité visuelle
 

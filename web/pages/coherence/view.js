@@ -1,21 +1,11 @@
 import { icon, settingsButton } from '../../shared/ui.js'
-import { format } from '../../shared/time.js'
-import { exercises, dayId, stats } from './breath.js'
-export const button = (key, text, cls = '') =>
+import { exercises } from './breath.js'
+const button = (key, text, cls = '') =>
   `<button type="button" class="${cls}" data-do="coherence:${key}">${text}</button>`
 const titleFor = (c) =>
   exercises.find(([, a, b]) => a === c.inhale && b === c.exhale)?.[0] || 'Respiration personnalisée'
 export const field = (key, label, value, max, step = 1) =>
   `<label>${label}<input required type="number" min="1" max="${max}" step="${step}" name="${key}" value="${value}"></label>`
-export const dateLabel = (date) =>
-  new Date(date).toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-
 function landscape() {
   return `<div class="sky" aria-hidden="true">
     <div class="stars"></div><div class="sunpath"><div id="sun"></div></div>
@@ -45,37 +35,7 @@ export function main(cfg, session, playing) {
       ${session ? '<div class="breath-instruction"><strong id="breath-phase" aria-live="polite"></strong><span id="breath-sec"></span></div>' : '<div class="breath-caption">Inspirez à la montée · Expirez à la descente</div>'}</div>
       ${controls}</div>
       <footer>${button('toggle', icon(playing ? 'pause' : 'play') + (playing ? 'Pause' : session ? 'Reprendre' : 'Commencer'), 'primary')}
-      ${session ? button('stop', 'Finir', 'text-action') : button('journal', icon('journal'), 'circle')}</footer>`
-}
-export function journal(entries, month, selected) {
-  const totals = stats(entries)
-  const first = new Date(month.getFullYear(), month.getMonth(), 1)
-  const count = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate()
-  const monthStart = dayId(first)
-  const subset = entries.filter((s) =>
-    selected !== null
-      ? dayId(s.date) === selected
-      : dayId(s.date) >= monthStart && dayId(s.date) < monthStart + count,
-  )
-  const week = Array.from({ length: 7 }, (_, i) => dayId(Date.now()) - 6 + i)
-  const max = Math.max(1, ...week.map((k) => totals.days.get(k) || 0))
-  return `<header>${button('home', icon('back'), 'circle')}<h2>Mon journal</h2>${button('export', 'Exporter', 'text-action')}</header><div class="scroll">
-      <div class="breath-stats">${[
-        [entries.length, 'Séances'],
-        [format(totals.seconds), 'Temps total'],
-        [totals.breaths, 'Respirations'],
-        [totals.days.size, 'Jours'],
-        [totals.current, 'Jours de suite'],
-        [totals.best, 'Record'],
-      ]
-        .map(([n, l]) => `<div><strong>${n}</strong>${l}</div>`)
-        .join('')}</div>
-      <h3>7 derniers jours</h3><div class="week-bars">${week.map((day) => `<div><small>${format(totals.days.get(day) || 0)}</small><i style="height:${3 + (48 * (totals.days.get(day) || 0)) / max}px"></i>${new Date(day * 86400000).toLocaleDateString('fr-FR', { timeZone: 'UTC', weekday: 'short' })}</div>`).join('')}</div>
-      <div class="line">${button('prev', '‹', 'circle')}${button('month', first.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }))}${button('next', '›', 'circle')}</div>
-      <div class="breath-calendar">${[...'LMMJVSD'].map((x) => '<span>' + x + '</span>').join('')}${'<span></span>'.repeat((first.getDay() + 6) % 7)}
-      ${Array.from({ length: count }, (_, i) => button('day:' + (monthStart + i), i + 1, (totals.days.has(monthStart + i) ? 'recorded ' : '') + (selected === monthStart + i ? 'picked' : ''))).join('')}</div>
-      <h3>${selected === null ? 'Mois' : 'Journée'} · ${format(subset.reduce((s, e) => s + e.seconds, 0))}</h3>
-      ${subset.map((s) => button('entry:' + s.date, `<span>${dateLabel(s.date)}<small>${titleFor(s)} · ${s.inhale}/${s.exhale}</small></span><b>${format(s.seconds)}</b>`, 'record')).join('') || '<p>Aucune séance sur cette période.</p>'}</div>`
+      ${session ? button('stop', 'Finir', 'text-action') : ''}</footer>`
 }
 export function alarms(reminders) {
   return `<header>${button('home', icon('back'), 'circle')}<h2>Rappels</h2><div></div></header>

@@ -31,28 +31,6 @@ export function dayId(date) {
   return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000
 }
 
-export function stats(entries, now = Date.now()) {
-  const days = new Map()
-  let seconds = 0,
-    breaths = 0
-  for (const entry of entries) {
-    const day = dayId(entry.date)
-    days.set(day, (days.get(day) || 0) + entry.seconds)
-    seconds += entry.seconds
-    breaths += Math.round(entry.seconds / (entry.inhale + entry.exhale))
-  }
-  let best = 0,
-    current = 0,
-    last
-  for (const day of [...days.keys()].sort((a, b) => a - b)) {
-    current = day === last + 1 ? current + 1 : 1
-    best = Math.max(best, current)
-    last = day
-  }
-  if (dayId(now) - last > 1) current = 0
-  return { days, seconds, breaths, best, current }
-}
-
 export function calendar(times, now = new Date()) {
   const stamp = now.toISOString().replaceAll(/[-:]/g, '').slice(0, 15) + 'Z'
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Timer//Coherence//FR']

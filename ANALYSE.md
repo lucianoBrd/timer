@@ -25,7 +25,7 @@ La logique des exercices se trouve dans les modules JavaScript embarqués sous `
 | Équilibre intérieur | 4 s | 4 s |
 | Les petits | 3 s | 3 s |
 
-La PWA utilise une scène SVG originale. Le journal estime les respirations avec les deux durées mémorisées pour chaque séance. Les raccourcis de durée, la pause au changement d’onglet et les exports CSV et calendrier sont des adaptations web. Les tests Chrome couvrent la consultation hors ligne, l’alternance des phases, une reprise proche de l’échéance, le journal et les quatre pistes. Aucun profil personnel n’a été importé. Les alarmes Android, les services natifs en arrière-plan, les données communautaires, les dons et la télémétrie ne sont pas reproduits. Aucun essai sur téléphone physique ni comparaison acoustique en direct.
+La PWA utilise une scène SVG originale. Les raccourcis de durée, la pause au changement d’onglet et l’export des rappels au calendrier sont des adaptations web. Les tests Chrome couvrent la consultation hors ligne, l’alternance des phases, une reprise proche de l’échéance, la fin de séance sans historique et les quatre pistes. Aucun profil personnel n’a été importé. Les alarmes Android, les services natifs en arrière-plan, les données communautaires, les dons et la télémétrie ne sont pas reproduits. Aucun essai sur téléphone physique ni comparaison acoustique en direct.
 
 ## Running Metronome 1.5.4 (41)
 

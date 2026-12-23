@@ -2,7 +2,6 @@ const $ = (q) => document.querySelector(q)
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 const paths = {
   bell: 'M6 9a6 6 0 0 1 12 0c0 6 3 6 3 8H3c0-2 3-2 3-8Zm4 11q2 3 4 0M12 2v1',
-  journal: 'M6 4h13v17H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm-2 15q0-2 2-2h13M8 8h7M8 12h5',
   arrow: 'M9 5l7 7-7 7',
   timer: 'M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0M10 2h4M12 2v4M18 8l2-2M12 14l3-4',
   minus: 'M4 12h16',
