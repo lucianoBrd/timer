@@ -49,6 +49,7 @@ async function start() {
     notify,
     confirmAction,
     audio,
+    setMediaActive: signals.setMediaActive,
     wake,
     nav: (id) => navigation.nav(id),
   }
@@ -86,7 +87,7 @@ async function start() {
         offline,
         onMixChange() {
           signals.syncPlayback()
-          metronome.sync()
+          metronome.mixChanged()
         },
       }),
     },

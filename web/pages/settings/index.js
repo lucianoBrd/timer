@@ -16,10 +16,10 @@ export function createSettings({
     if (!audio.supportsPlayback)
       return prefs.mixMusic
         ? 'Les commandes restent libres pour votre lecteur. Le mixage dépend du navigateur.'
-        : 'Le métronome peut utiliser les commandes du lecteur.'
+        : 'Lecture écran verrouillé selon le navigateur. La musique peut se couper.'
     return prefs.mixMusic
-      ? 'Sur iPhone, désactivez le mode silencieux pour entendre les bips.'
-      : 'Timer privilégie les bips en mode silencieux. La musique peut se couper.'
+      ? 'Sur iPhone, gardez l’écran allumé et le mode silencieux désactivé. Pour verrouiller l’écran, décochez cette option.'
+      : 'Lecture écran verrouillé pour les minuteurs et le métronome. La musique peut se couper.'
   }
   function open() {
     root.innerHTML = `<section class="single activity" id="settings">${header('Réglages')}
@@ -39,7 +39,7 @@ export function createSettings({
         <h3>Application</h3>
         <details><summary><img src="./timer-192.png" alt="" width="40" height="40"><strong>Timer</strong><small id="status">Préparation du cache…</small>${icon('arrow')}</summary>
         <p>Pour installer Timer, choisissez « Installer l’application » ou « Sur l’écran d’accueil » dans le menu du navigateur.</p>
-        <p>Les données restent sur cet appareil. Gardez Timer au premier plan pour entendre les alertes. La voix, les vibrations et la veille dépendent du navigateur.</p></details>
+        <p>Les données restent sur cet appareil. La lecture en arrière-plan, la voix, les vibrations et la veille dépendent du navigateur.</p></details>
       </div>${nav()}</section>`
     const status = root.querySelector('#status')
     offline.then((available) => {

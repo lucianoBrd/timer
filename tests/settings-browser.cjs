@@ -29,6 +29,11 @@ require('node:fs').mkdirSync('.local', { recursive: true })
     }
     // Simulate the session API only. Chrome still decodes and plays real cues.
     await page.addInitScript(() => {
+      const play = HTMLMediaElement.prototype.play
+      HTMLMediaElement.prototype.play = function () {
+        window.player = this
+        return play.call(this)
+      }
       // Wait for the preview to finish before changing the audio policy.
       const start = AudioBufferSourceNode.prototype.start
       AudioBufferSourceNode.prototype.start = function (...args) {
@@ -109,8 +114,17 @@ require('node:fs').mkdirSync('.local', { recursive: true })
     await click('select:essentials.tabata')
     await click('start')
     const mode = () => page.evaluate(() => navigator.audioSession.type)
+    const waitForPlayback = () =>
+      page.waitForFunction(() => window.player?.duration > 1 && !player.paused && player.currentTime > 0)
+    await waitForPlayback()
+    assert.ok(await page.evaluate(() => player.duration > 250 && player.duration < 252))
     assert.equal(await mode(), 'playback')
+    await page.evaluate(() => player.pause())
+    await page.waitForSelector('#pause[aria-label="Reprendre"]')
+    await page.evaluate(() => player.play())
+    await page.waitForSelector('#pause[aria-label="Pause"]')
     await click('volume')
+    assert.ok(await page.evaluate(() => player.paused))
     assert.equal(await mode(), 'auto')
     await click('volume')
     assert.equal(await mode(), 'playback')
@@ -118,18 +132,40 @@ require('node:fs').mkdirSync('.local', { recursive: true })
     await page.waitForFunction(() => navigator.audioSession.type === 'auto')
     await click('pause')
     assert.equal(await mode(), 'playback')
+    await waitForPlayback()
+    await click('next')
+    await waitForPlayback()
+    assert.ok(await page.evaluate(() => player.duration > 240 && player.duration < 242))
     await click('exit')
     await page.click('#yes')
     assert.equal(await mode(), 'auto')
+    // Let Chrome play the last seconds without allowing the display to tick.
+    await click('start')
+    await waitForPlayback()
+    await page.evaluate(() => {
+      window.cueEnded = false
+      window.repaint = window.requestAnimationFrame
+      window.requestAnimationFrame = () => 0
+      player.currentTime = 249.75
+    })
+    await page.waitForFunction(() => !player.hasAttribute('src'), null, { polling: 50 })
+    await page.evaluate(() => (window.requestAnimationFrame = window.repaint))
+    assert.equal(await mode(), 'auto')
+    assert.ok(await page.isVisible('.summary'))
+    assert.equal(await page.evaluate(() => window.cueEnded), false)
     await click('back')
     await click('metro')
     assert.match(await page.textContent('.sound-row'), /Son 4.*60 %/)
     await click('metro:toggle')
+    await waitForPlayback()
+    assert.ok(await page.evaluate(() => player.loop && Math.abs(player.duration - 60) < 0.01))
+    assert.equal(await mode(), 'playback')
     const mediaTitle = () => page.evaluate(() => navigator.mediaSession.metadata?.title)
     assert.match(await mediaTitle(), /Métronome/)
     await click('settings')
     assert.equal(await mix.isChecked(), false)
     await mix.check()
+    assert.ok(await page.evaluate(() => player.paused))
     assert.equal(await mode(), 'ambient')
     assert.equal(await mediaTitle(), undefined)
     await click('metro')
@@ -162,6 +198,7 @@ require('node:fs').mkdirSync('.local', { recursive: true })
     await click('select:essentials.tabata')
     await click('start')
     assert.equal(await mode(), 'ambient')
+    assert.equal(await page.evaluate(() => !!window.player), false)
     await click('next')
     await click('pause')
     await click('exit')

@@ -1,3 +1,5 @@
+import { renderPcm, wave } from '../../shared/track.js'
+
 export const presets = [5, 10, 15, 20]
 
 export function nextCadence(value, delta) {
@@ -16,6 +18,28 @@ export function pattern(cadence, double, first, second) {
   const period = 120 / cadence
   const rest = period - first - (double ? second : 0)
   return { period, secondAt: double ? first + rest / 2 : null }
+}
+
+// All selectable cadences have a whole number of strides per minute. Reuse
+// one minute of PCM, slicing the last repetition when resuming a timed run.
+export function beatTrack(config, [a, b, end], volume, offset) {
+  const { period, secondAt } = pattern(config.cadence, config.double, a.duration, b.duration)
+  const rate = a.sampleRate
+  const events = []
+  for (let i = 0; i < config.cadence / 2; i++) {
+    events.push({ at: i * period, buffer: a })
+    if (secondAt !== null) events.push({ at: i * period + secondAt, buffer: b })
+  }
+  const minute = renderPcm(rate, events, volume, 60)
+  const duration = config.target ? Math.max(0, config.target * 60 - offset) : Infinity
+  let pcm = minute
+  if (config.target) {
+    const parts = Array(Math.floor(duration / 60)).fill(minute)
+    parts.push(minute.slice(0, Math.round((duration % 60) * rate) * 2))
+    parts.push(renderPcm(rate, [{ at: 0, buffer: end }], volume))
+    pcm = new Blob(parts)
+  }
+  return { period, secondAt, duration, blob: wave(rate, pcm) }
 }
 
 // Audio rendering owns the clock. A looping buffer avoids per-beat JS timers.

@@ -1,5 +1,6 @@
 import { $, icon } from '../../shared/ui.js'
-import { makeLoop, nextCadence, presets, timeLabel } from './beat.js'
+import { beatTrack, makeLoop, nextCadence, presets, timeLabel } from './beat.js'
+import { createTrack } from '../../shared/track.js'
 import { view, soundPanel } from './view.js'
 import { updateMediaSession } from './media.js'
 const initial = {
@@ -20,6 +21,7 @@ export function createMetronome({
   nav,
   notify,
   audio,
+  setMediaActive,
   wake,
   prefs,
   onPlayback,
@@ -31,12 +33,20 @@ export function createMetronome({
     preview = false,
     began = 0,
     generation = 0,
+    track,
     loop,
     finish,
     gain,
     frame
   const sample = (name) => audio.sample('metro' + name)
-  const seconds = () => offset + (playing ? Math.max(0, audio.context().currentTime - began) : 0)
+  function playTime() {
+    if (!track) return Math.max(0, audio.context().currentTime - began)
+    if (!loop) return 0
+    return cfg.target
+      ? Math.min(loop.duration, track.player.currentTime)
+      : Math.max(0, Date.now() / 1000 - began)
+  }
+  const seconds = () => offset + (playing ? playTime() : 0)
   const persist = () => {
     save('metronome', cfg)
     save('metroTime', offset)
@@ -46,12 +56,17 @@ export function createMetronome({
   function silence() {
     generation++
     cancelAnimationFrame(frame)
-    if (loop) {
+    if (track) {
+      track.stop()
+      setMediaActive(track, false)
+      track = null
+    }
+    if (loop?.node) {
       loop.node.onended = null
       loop.node.stop()
       loop.node.disconnect()
-      loop = null
     }
+    loop = null
     if (finish) {
       finish.stop()
       finish.disconnect()
@@ -74,7 +89,7 @@ export function createMetronome({
     sync()
     notify('Métronome · Durée atteinte')
   }
-  async function start(audition = false) {
+  async function start(audition = false, fallback = false) {
     const ctx = audio.context()
     if (!ctx) return notify('Audio indisponible sur ce navigateur')
     const continuing = playing
@@ -86,15 +101,44 @@ export function createMetronome({
     preview = audition
     // Sample audition in SettingsFragment uses five cycles at 100 cycles/min.
     const config = { ...cfg, cadence: audition ? 200 : cfg.cadence }
+    const useTrack = !audition && !prefs.mixMusic && !fallback
+    function retry() {
+      if (token !== generation) return
+      notify('Lecture verrouillée indisponible. Gardez Timer à l’écran.')
+      return start(false, true)
+    }
     sync()
     try {
-      await ctx.resume()
+      if (useTrack) {
+        track = createTrack()
+        setMediaActive(track, true)
+      } else await ctx.resume()
       const [a, b, end] = await Promise.all([
         sample(config.sound + 'a.wav'),
         sample(config.sound + 'b.wav'),
         sample('-end.mp3'),
       ])
       if (token !== generation) return
+      if (track) {
+        loop = beatTrack(config, [a, b, end], level(), offset)
+        began = Date.now() / 1000
+        await track.play(loop.blob, !config.target)
+        if (token !== generation) return
+        const { player } = track
+        player.onerror = retry
+        player.onpause = () => {
+          if (!player.ended && playing) stop()
+        }
+        player.onended = () => {
+          silence()
+          if (playing) complete()
+        }
+        player.ontimeupdate = () => {
+          if (playing && player.currentTime >= loop.duration) complete()
+        }
+        sync()
+        return
+      }
       if (!gain) {
         gain = ctx.createGain()
         gain.connect(ctx.destination)
@@ -128,6 +172,7 @@ export function createMetronome({
       sync()
     } catch {
       if (token === generation) {
+        if (useTrack) return retry()
         stop()
         notify('Impossible de lire le métronome')
       }
@@ -169,7 +214,7 @@ export function createMetronome({
     $('#metro-progress').value = cfg.target ? Math.min(1, time / (cfg.target * 60)) : 0
     const pulse = $('#beats')
     if (loop) {
-      const pos = Math.max(0, audio.context().currentTime - began) % loop.period
+      const pos = playTime() % loop.period
       const second = loop.secondAt !== null && pos >= loop.secondAt
       pulse.dataset.beat = (second ? pos - loop.secondAt : pos) < 0.14 ? (second ? 'b' : 'a') : ''
       frame = requestAnimationFrame(paint)
@@ -238,6 +283,7 @@ export function createMetronome({
     },
   }
   function volume() {
+    if (track && playing) start()
     if (gain) gain.gain.setTargetAtTime(level(), audio.context().currentTime, 0.01)
     persist()
   }
@@ -321,6 +367,7 @@ export function createMetronome({
     preferences,
     action,
     sync,
+    mixChanged: () => (playing ? start() : sync()),
     space: () => action('toggle'),
     active: () => playing,
     leave: () => {

@@ -1,9 +1,15 @@
 export function createSignals({ audio, sounds, prefs, notify }) {
   let running = false
   let pending = 0
+  const players = new Set()
   function syncPlayback() {
-    const audible = prefs.volume > 0 && (running || pending > 0)
+    const audible = players.size > 0 || (prefs.volume > 0 && (running || pending > 0))
     audio.setSessionMode(prefs.mixMusic ? 'ambient' : audible ? 'playback' : null)
+  }
+  function setMediaActive(player, active) {
+    if (active) players.add(player)
+    else players.delete(player)
+    syncPlayback()
   }
   function setTimerActive(active) {
     running = active
@@ -44,5 +50,5 @@ export function createSignals({ audio, sounds, prefs, notify }) {
       speechSynthesis.speak(voice)
     }
   }
-  return { play, signal, setTimerActive, syncPlayback }
+  return { play, signal, setTimerActive, syncPlayback, setMediaActive }
 }

@@ -2,11 +2,14 @@ import { $, header, circle, icon } from '../../shared/ui.js'
 import { format } from '../../shared/time.js'
 import { colors, isStopwatch } from './config.js'
 import { plan, locate, elapsed } from './clock.js'
+import { createWorkoutTrack } from './track.js'
 
 export function createSession({
   root,
   modal,
   prefs,
+  audio,
+  setMediaActive,
   play,
   signal,
   setTimerActive,
@@ -18,6 +21,7 @@ export function createSession({
   sessionTools,
   onMount,
 }) {
+  const track = createWorkoutTrack({ audio, prefs, notify, setMediaActive, play })
   let current,
     run = null,
     schedule,
@@ -27,9 +31,9 @@ export function createSession({
   function start(timer = current) {
     current = timer
     run = { timer: current, since: Date.now(), offset: 0 }
-    session()
+    session(0)
   }
-  function session() {
+  function session(from) {
     $('#notice').textContent = ''
     current = run.timer
     schedule = plan(current)
@@ -47,13 +51,30 @@ export function createSession({
   <div class="controls"><div><small>Round</small><strong id="round"></strong></div>
   <button data-do="pause" id="pause"></button><div><small>Cycle</small><strong id="cycle"></strong></div></div></div>`
     onMount()
-    refresh()
+    refresh(from)
   }
-  function refresh() {
+  // Keep the display in sync with pause, play and seeking on the lock screen.
+  function followPlayer(position, paused) {
+    if (!run) return
+    run.offset = position
+    run.since = paused ? null : Date.now()
+    refresh(position, true)
+  }
+  function refresh(from = elapsed(run, Date.now()), keepTrack = false) {
     save('active', run)
     wake()
     const paused = run.since === null
     setTimerActive(!paused)
+    if (!keepTrack) {
+      if (paused || from >= schedule.total) track.stop()
+      else
+        track.start(
+          schedule,
+          from,
+          (t) => followPlayer(t, true),
+          (t) => followPlayer(t, false),
+        )
+    }
     $('#pause').innerHTML = icon(paused ? 'play' : 'pause')
     $('#pause').setAttribute('aria-label', paused ? 'Reprendre' : 'Pause')
     $('[data-do="volume"]').classList.toggle('muted', !prefs.volume)
@@ -67,9 +88,9 @@ export function createSession({
     wake()
     modal.close()
     if (done) {
-      signal('Séance terminée', 'boxingBell')
+      signal('Séance terminée', track.active() ? null : 'boxingBell')
       notify('Séance terminée !')
-    }
+    } else track.stop()
     setTimerActive(false)
     onFinish(current)
   }
@@ -84,7 +105,7 @@ export function createSession({
       up = p.end === Infinity
     const changed = lastKey !== key
     if (changed) {
-      if (!paused) signal(p.name, p.sound)
+      if (!paused) signal(p.name, track.active() ? null : p.sound)
       lastKey = key
       $('.face').style.background = colors[p.color]
       $('#round').textContent = up ? lap + 1 : p.round
@@ -94,7 +115,7 @@ export function createSession({
       $('[data-do="next"]').disabled = !next
     }
     if (!paused && !up && display <= 3 && prefs.countdown && lastTick !== key + ':' + display) {
-      if (!changed) play('countdownPip')
+      if (!changed && !track.active()) play('countdownPip')
       lastTick = key + ':' + display
     }
     const label = paused ? 'Pause' : p.name
@@ -146,7 +167,7 @@ export function createSession({
         if (phase) {
           run.offset = phase.start
           if (run.since !== null) run.since = Date.now()
-          refresh()
+          refresh(phase.start)
         }
       }
     }

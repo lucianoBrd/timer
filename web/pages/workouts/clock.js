@@ -37,6 +37,23 @@ export function plan(timer) {
 export function elapsed(run, now) {
   return run.offset + (run.since === null ? 0 : Math.max(0, now - run.since) / 1000)
 }
+
+// A short phase starts with its own signal, never with a second, simultaneous pip.
+export function* cues(schedule, countdown, from = 0) {
+  for (const phase of schedule.phases) {
+    if (phase.end <= from) continue
+    if (phase.start >= from) yield { at: phase.start, sound: phase.sound }
+    if (phase.end === Infinity) return
+    if (countdown) {
+      for (let n = Math.min(3, phase.seconds - 1); n > 0; n--) {
+        const at = phase.end - n
+        if (at >= from) yield { at, sound: 'countdownPip' }
+      }
+    }
+  }
+  yield { at: schedule.total, sound: 'boxingBell' }
+}
+
 export function locate(schedule, time, lapTime) {
   let low = 0,
     high = schedule.phases.length

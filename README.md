@@ -34,7 +34,11 @@ Lancer la musique dans son lecteur, puis ouvrir **Réglages → Général → Ga
 
 Sur iPhone, le [mixage respecte le mode silencieux](https://bugs.webkit.org/show_bug.cgi?id=252746#c3). Pour entendre les deux, désactiver le mode silencieux, monter le volume multimédia et essayer **Réglages → Minuteurs → Écouter le signal** pendant la musique. Si la voix perturbe la lecture, désactiver les annonces vocales. Pour la respiration, la musique d’ambiance se coupe séparément dans **Réglages → Cohérence**. Garder Timer au premier plan.
 
-Pour entendre le minuteur en mode silencieux, désactiver **Garder ma musique**. Quand le navigateur le permet, [depuis iOS 17 dans WebKit](https://bugs.webkit.org/show_bug.cgi?id=237322#c6), Timer demande alors la lecture multimédia pendant les séances de minuteur et les essais sonores. Ce mode [peut interrompre la musique](https://developer.mozilla.org/en-US/docs/Web/API/AudioSession/type).
+### Verrouiller l’écran sur iPhone
+
+Dans **Réglages → Général**, désactiver **Garder ma musique**, puis lancer un minuteur ou le métronome. Attendre le premier son avant de verrouiller l’écran. Timer prépare sur l’appareil une piste audio avec les bips, le décompte et la cloche finale, ou les battements du métronome. La lecture peut ainsi continuer sans rafraîchissement de l’écran, même hors connexion. Elle reste soumise aux restrictions d’iOS. Le chronomètre sans limite, les annonces vocales et les vibrations nécessitent de garder Timer au premier plan.
+
+Le [mode de lecture multimédia](https://developer.mozilla.org/en-US/docs/Web/API/AudioSession/type) peut interrompre Spotify ou Apple Music. Sur iPhone, le [mode de mixage](https://developer.apple.com/library/archive/documentation/Audio/Conceptual/AudioSessionProgrammingGuide/AudioSessionCategoriesandModes/AudioSessionCategoriesandModes.html) peut devenir silencieux au verrouillage. Pour écouter les deux ensemble, activer **Garder ma musique** et **Garder l’écran allumé**, désactiver le mode silencieux et laisser Timer visible.
 
 ## Métronome de course
 
