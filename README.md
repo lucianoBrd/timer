@@ -2,7 +2,7 @@
 
 ![Logo de Timer](web/favicon.png)
 
-Version personnelle en français de TimerPlus Android 2.0.8 avec les onglets Métronome et Cohérence inspirés de Running Metronome 1.5.4 et Coherence 4.216.1730. L’application fonctionne sans BlueStacks, sans serveur distant et sans dépendance npm à installer.
+Version personnelle en français de TimerPlus Android 2.0.8 avec les onglets Métronome et Cohérence inspirés de Running Metronome 1.5.4 et Coherence 4.216.1730 (with REA et Ghidra). L’application fonctionne sans serveur distant et sans dépendance npm à installer.
 
 ## Ouvrir et installer
 
