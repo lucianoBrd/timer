@@ -11,6 +11,7 @@ try {
     'coherence-browser',
     'pace-browser',
     'settings-browser',
+    'update-browser',
   ]) {
     const child = spawn(process.execPath, ['tests/' + file + '.cjs', url], { stdio: 'inherit' })
     const [exitCode] = await once(child, 'exit')

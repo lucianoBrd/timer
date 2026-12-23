@@ -2,7 +2,15 @@ const prefix = 'timer-' + self.registration.scope + '-'
 const previousPrefix = 'timerplus-' + self.registration.scope + '-'
 const cacheName = prefix + version
 self.addEventListener('install', (event) =>
-  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(files))),
+  event.waitUntil(
+    (async () => {
+      // Pages keeps the same asset paths across releases. Do not copy stale
+      // HTTP responses into the new offline cache.
+      const cache = await caches.open(cacheName)
+      await cache.addAll(files.map((file) => new Request(file + '?v=' + version, { cache: 'reload' })))
+      await self.skipWaiting()
+    })(),
+  ),
 )
 self.addEventListener('activate', (event) =>
   event.waitUntil(

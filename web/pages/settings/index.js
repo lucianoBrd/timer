@@ -9,9 +9,19 @@ export function createSettings({
   save,
   wake,
   offline,
+  canReload,
   audio,
   onMixChange,
 }) {
+  function showUpdate() {
+    const button = root.querySelector('#update')
+    if (!button) return
+    button.textContent = 'Appliquer la mise à jour'
+    button.disabled = false
+    root.querySelector('#update-result').textContent = 'Nouvelle version prête'
+  }
+  offline.onUpdate = showUpdate
+
   function mixHint() {
     if (!audio.supportsPlayback)
       return prefs.mixMusic
@@ -40,12 +50,40 @@ export function createSettings({
         <details><summary><img src="./timer-192.png" alt="" width="40" height="40"><strong>Timer</strong><small id="status">Préparation du cache…</small>${icon('arrow')}</summary>
         <p>Pour installer Timer, choisissez « Installer l’application » ou « Sur l’écran d’accueil » dans le menu du navigateur.</p>
         <p>Les données restent sur cet appareil. La lecture en arrière-plan, la voix, les vibrations et la veille dépendent du navigateur.</p></details>
+        <div class="updates">
+          <small id="version"></small>
+          <button id="update" disabled>Vérifier les mises à jour</button>
+          <small id="update-result" role="status"></small>
+        </div>
       </div>${nav()}</section>`
     const status = root.querySelector('#status')
-    offline.then((available) => {
-      status.textContent = available ? 'Disponible hors connexion' : 'Cache hors ligne indisponible'
-      status.classList.toggle('ready', available)
+    const button = root.querySelector('#update')
+    const result = root.querySelector('#update-result')
+    const version = document.documentElement.dataset.version
+    root.querySelector('#version').textContent = version ? 'Version ' + version.slice(0, 8) : ''
+    offline.ready.then((registration) => {
+      status.textContent = registration ? 'Disponible hors connexion' : 'Cache hors ligne indisponible'
+      status.classList.toggle('ready', !!registration)
+      button.disabled = !registration
+      if (offline.updated) showUpdate()
     })
+    button.onclick = async () => {
+      if (offline.updated) {
+        if (canReload()) return location.reload()
+        result.textContent = 'Mettez la séance en pause avant de continuer.'
+        return
+      }
+      button.disabled = true
+      result.textContent = 'Vérification en cours…'
+      try {
+        await offline.check()
+        if (!offline.updated) result.textContent = 'Timer est à jour.'
+      } catch {
+        result.textContent = 'Vérification impossible. Vérifiez votre connexion et réessayez.'
+      } finally {
+        button.disabled = false
+      }
+    }
     root.querySelector('[data-pref="awake"]').onchange = (event) => {
       prefs.awake = event.target.checked
       save('options', prefs)

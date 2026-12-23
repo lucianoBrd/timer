@@ -10,6 +10,12 @@ Avec Node 24, double-cliquer sur **Timer.cmd** sous Windows, ou exécuter `npm s
 
 Le serveur écoute uniquement sur cet ordinateur. Fermer sa fenêtre ou utiliser Ctrl+C pour l’arrêter. Une ouverture en file:// ne permet pas l’installation. La [version GitHub Pages](https://lucianobrd.github.io/timer/) est publiée par `.github/workflows/pages.yml` sur les envois vers `main`. Les sauvegardes du navigateur sont distinctes pour le site publié et la version locale.
 
+## Mettre Timer à jour
+
+Depuis l’icône de l’écran d’accueil, ouvrir **Réglages → Application** pour voir la version affichée. Avec une connexion Internet, toucher **Vérifier les mises à jour**, puis **Appliquer la mise à jour** si le bouton apparaît. Mettre le métronome en pause avant de recharger. Les minuteurs et les réglages enregistrés sont conservés.
+
+Timer vérifie aussi les mises à jour au retour au premier plan si la dernière vérification date de plus d’une minute. Une fois la nouvelle version téléchargée, Timer peut se recharger automatiquement au démarrage avant toute interaction, sauf si une séance est enregistrée en cours. Si l’ancienne version n’affiche pas encore le bouton, ouvrir Timer en ligne, attendre la fin du téléchargement, fermer complètement Timer et le rouvrir. Éviter de supprimer l’application ou d’effacer les données du site.
+
 ## Utilisation
 
 - **Modèles** regroupe les 33 séances. La loupe filtre par nom ou sport. La durée de la liste exclut la préparation. L’aperçu inclut la préparation.
@@ -108,11 +114,11 @@ Par exemple, pour modifier une formule d’allure, intervenir dans [model.js](we
 
 Avec Node 24 et Chrome installés, exécuter `npm ci --ignore-scripts` une fois pour installer les outils de développement, puis `npm run check`. Sous PowerShell, utiliser `npm.cmd` si nécessaire.
 
-- `npm run check` vérifie le formatage, exécute les tests, construit la PWA et lance les cinq parcours Chrome.
+- `npm run check` vérifie le formatage, exécute les tests, construit la PWA et lance les six parcours Chrome.
 - `npm run format` applique Prettier au JavaScript et au CSS.
 - `npm test` vérifie les calculs, les données, la navigation et les [règles d’import](tests/architecture.test.js).
 - `node tests/pace-browser.cjs https://lucianobrd.github.io/timer/` vérifie le calculateur publié et son cache dans un profil Chrome temporaire. Sans URL, ce test utilise le serveur local.
-- `npm run build` recrée `dist/` avec un cache versionné. Fermer les onglets précédents pour activer une nouvelle version.
+- `npm run build` recrée `dist/` avec un cache versionné. Les huit premiers caractères de la version sont visibles dans Réglages.
 - `npm run test:browser` sert le dernier build sous `/timer/` sur un port local temporaire. Il teste les minuteurs, le métronome, la cohérence, l’allure et les réglages, y compris hors connexion. Les captures restent dans `.local/`.
 
 Le [workflow GitHub Pages](.github/workflows/pages.yml) lance les mêmes contrôles pour les demandes de fusion vers `main`. Il déploie après leur réussite lors d’un envoi vers `main` ou d’un déclenchement manuel.

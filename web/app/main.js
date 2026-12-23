@@ -35,7 +35,7 @@ async function start() {
   // Keep the previous explicit choice to hear timers through the silent switch.
   prefs.mixMusic ??= prefs.mediaPlayback !== true
   const audio = createAudio()
-  const offline = registerOffline(notify)
+  const offline = registerOffline(notify, () => !storage.read('active', null))
   const response = await fetch('./catalog.json')
   if (!response.ok) throw new Error('Catalogue indisponible')
   const { workouts, sounds } = await response.json()
@@ -85,6 +85,7 @@ async function start() {
         prefs,
         panels,
         offline,
+        canReload: () => !pages.some((page) => page.active?.()),
         onMixChange() {
           signals.syncPlayback()
           metronome.mixChanged()

@@ -63,6 +63,24 @@
 #status.ready {
   color: var(--lime);
 }
+.updates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+  padding: 8px 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.updates button {
+  min-height: 44px;
+  padding: 0;
+  color: var(--lime);
+}
+#update-result {
+  width: 100%;
+}
 @media (max-height: 640px) {
   .preference-row {
     padding: 10px 12px;
